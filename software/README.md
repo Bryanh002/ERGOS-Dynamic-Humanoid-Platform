@@ -51,11 +51,22 @@ These sketches talk to a single STS servo on `Serial1` at **1 Mbps**, using **[E
 
 They match the motherboard's half-duplex direction control. They are not a multi-bus controller, not ROS 2, and not safe to run as a standing robot.
 
+## Simulation Docker
+
+Pinned Isaac Sim 6.1 + Isaac Lab (`v3.0.0-EA`) launchers live in [`docker/`](docker/). Sim assets/scenes go under [`sim/`](sim/).
+
+```bash
+cd software/docker
+cp .env.example .env
+./prepare-cache.sh
+./open-sim.sh          # windowed Isaac Sim
+./enter-lab.sh         # Isaac Lab base container
+```
+
 ## Planned in this repo (not written yet)
 
 - Production ESP32 firmware: dual bus, ID map, feedback at control rate
 - ROS 2 package(s) on the Jetson: MCU bridge, joint states, command interface
-- URDF / Isaac description of ERGOS that tracks V1.4 CAD
 - Launch files, calibration, and a first standing controller
 - Training and deployment notes once the sim model is stable
 

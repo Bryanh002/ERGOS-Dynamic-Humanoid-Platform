@@ -1,0 +1,10 @@
+# Dropped into $ISAACLAB_ROOT/docker/docker-compose.ergos.yml by enter-lab.sh.
+# Mounts ERGOS software/sim into the Isaac Lab base service.
+#
+# Placeholders __ERGOS_SIM_HOST__ / __ERGOS_ROOT__ are substituted by enter-lab.sh.
+
+services:
+  isaac-lab-base:
+    volumes:
+      - __ERGOS_SIM_HOST__:/workspace/isaaclab/data_storage/ergos_sim:rw
+      - __ERGOS_ROOT__:/workspace/isaaclab/data_storage/ergos_repo:ro
