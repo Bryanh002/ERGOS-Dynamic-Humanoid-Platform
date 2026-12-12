@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------------------------------------------------------------------
-NCDrill File Report For: ROBOT_MOTHERBOARD.PcbDoc   8/9/2026  3:59:45 PM
+NCDrill File Report For: ROBOT_MOTHERBOARD.PcbDoc   11/18/2026  2:12:46 PM
 ----------------------------------------------------------------------------------------------------------------------------------
 
 Layer Pair : SIG1 to SIG2
@@ -9,17 +9,17 @@ ASCII Plated SlotHoles File : ROBOT_MOTHERBOARD-SlotHoles-Plated.TXT
 Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
 ----------------------------------------------------------------------------------------------------------------------------------
 T1      12mil (0.3mm)                                             Round             68        PTH        6.35inch (161.29mm)
-T2      14mil (0.35mm)                                            Round             251       PTH        23.85inch (605.73mm)
-T3      15mil (0.381mm)                                           Round             143       PTH        25.04inch (635.95mm)
-T4      24mil (0.6mm)                                             Slot              2         PTH        0.61inch (15.43mm)
-T5      33mil (0.85mm)                                            Round             2         PTH        0.20inch (5.00mm)
-T6      39mil (1mm)                                               Slot              3         PTH        1.19inch (30.27mm)
-T7      43mil (1.1mm)                                             Round             8         PTH        5.27inch (133.86mm)
-T8      55mil (1.4mm)                                             Round             8         PTH        5.00inch (127.13mm)
+T2      14mil (0.35mm)                                            Round             251       PTH        25.94inch (658.82mm)
+T3      15mil (0.381mm)                                           Round             142       PTH        24.97inch (634.31mm)
+T4      16mil (0.4mm)                                             Slot              2         PTH        0.64inch (16.37mm)
+T5      18mil (0.45mm)                                            Round             5         PTH        0.20inch (5.09mm)
+T6      43mil (1.1mm)                                             Round             8         PTH        5.27inch (133.86mm)
+T7      55mil (1.4mm)                                             Round             8         PTH        5.00inch (127.13mm)
+T8      59mil (1.5mm)                                             Round             2         PTH        0.18inch (4.50mm)
 T9      63mil (1.6mm)                                             Round             16        PTH        6.66inch (169.23mm)
 T10     120mil (3.048mm)                                          Round             2         PTH        4.57inch (115.95mm)
-T11     224mil (5.7mm)                                            Round             2         PTH        0.44inch (11.05mm)
+T11     138mil (3.5mm)                                            Round             2         PTH        0.28inch (7.00mm)
 ----------------------------------------------------------------------------------------------------------------------------------
-Totals                                                                              505
+Totals                                                                              506
 
 Total Processing Time (hh:mm:ss) : 00:00:00

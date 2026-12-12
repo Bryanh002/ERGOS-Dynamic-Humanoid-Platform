@@ -1,7 +1,0 @@
-Change Footprint: Cannot match pads with new footprint in component :U1 Footprint:XCVR_ESP32-S3-MINI-1-N8
-Add Pin To Net: Unknown Pin: Pin C4-1
-Add Pin To Net: Unknown Pin: Pin Css-2
-Add Pin To Net: Unknown Pin: Pin Rt-2
-Add Pin To Net: Unknown Pin: Pin U1-61_4
-Add Pin To Net: Unknown Pin: Pin U1-61
-Added Pin To Net: NetName=IMON Pin=U16-7

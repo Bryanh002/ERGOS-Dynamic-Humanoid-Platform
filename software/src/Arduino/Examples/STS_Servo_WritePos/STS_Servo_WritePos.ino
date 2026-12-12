@@ -2,8 +2,8 @@
 
 SMS_STS sms_sts;
 
-int LEDpin = 8;
-int dirGPIO = 4;
+int LEDpin = 18;
+int dirGPIO = 17;
 
 void setup()
 {
