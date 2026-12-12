@@ -1,0 +1,46 @@
+# Optional Compose wrapper for Isaac Sim (GUI / shell).
+# Prefer ./open-sim.sh — it prepares caches, X11, and ACLs the same way.
+#
+# Usage:
+#   cp .env.example .env
+#   ./prepare-cache.sh
+#   docker compose --env-file .env run --rm isaac-sim
+#
+# Inside the container, windowed Sim:
+#   ./isaac-sim.sh --/app/file/ignoreOpeningSceneOnStartup=1
+
+name: ergos-isaac
+
+services:
+  isaac-sim:
+    image: ${ISAAC_SIM_IMAGE:-nvcr.io/nvidia/isaac-sim:6.1.0}
+    container_name: ${ISAAC_SIM_CONTAINER:-ergos-isaac-sim}
+    user: ${ISAAC_SIM_USER:-1234:1234}
+    entrypoint: ["bash"]
+    stdin_open: true
+    tty: true
+    network_mode: host
+    gpus: all
+    working_dir: /isaac-sim
+    environment:
+      ACCEPT_EULA: "Y"
+      PRIVACY_CONSENT: "Y"
+      DISPLAY: ${DISPLAY:-}
+      OMNI_USER: ${OMNI_USER:-admin}
+      OMNI_PASS: ${OMNI_PASS:-admin}
+    volumes:
+      - ${ISAAC_SIM_CACHE_ROOT:-${HOME}/docker/isaac-sim}/cache/main:/isaac-sim/.cache:rw
+      - ${ISAAC_SIM_CACHE_ROOT:-${HOME}/docker/isaac-sim}/cache/computecache:/isaac-sim/.nv/ComputeCache:rw
+      - ${ISAAC_SIM_CACHE_ROOT:-${HOME}/docker/isaac-sim}/cache/kit:/isaac-sim/kit/cache:rw
+      - ${ISAAC_SIM_CACHE_ROOT:-${HOME}/docker/isaac-sim}/logs:/isaac-sim/.nvidia-omniverse/logs:rw
+      - ${ISAAC_SIM_CACHE_ROOT:-${HOME}/docker/isaac-sim}/config:/isaac-sim/.nvidia-omniverse/config:rw
+      - ${ISAAC_SIM_CACHE_ROOT:-${HOME}/docker/isaac-sim}/data:/isaac-sim/.local/share/ov/data:rw
+      - ${ISAAC_SIM_CACHE_ROOT:-${HOME}/docker/isaac-sim}/pkg:/isaac-sim/.local/share/ov/pkg:rw
+      - ${HOME}/.cache/ov/hub:/var/cache/hub:rw
+      # Set ERGOS_SIM_HOST to an absolute path in .env (see .env.example).
+      - ${ERGOS_SIM_HOST:?Set ERGOS_SIM_HOST in .env}:/ergos_sim:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.Xauthority:/isaac-sim/.Xauthority:rw
+    group_add:
+      # Host user's primary GID so uid 1234 can write the X11 unix socket.
+      - ${HOST_GID:-1000}
