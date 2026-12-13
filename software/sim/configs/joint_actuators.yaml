@@ -1,0 +1,283 @@
+# ERGOS joint → actuator map
+
+meta:
+  robot: ERGOS
+  dof: 20
+  belt_18_to_30:
+    type: HTD-3M
+    teeth_driver: 18
+    teeth_driven: 30
+    gamma: 1.6667
+    notes: "Torque up, speed down at the joint."
+  belt_1_to_1:
+    type: HTD-3M
+    teeth_driver: 18
+    teeth_driven: 18
+    gamma: 1
+    notes: "Motion Translation"
+  status: draft
+
+joints:
+  - joint_name: joint_neck_yaw
+    motor: STS3235
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 2.94
+    motor_velocity_limit_rad_s: 4.71  
+    joint_effort_limit_nm: 2.94
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_neck_pitch
+    motor: STS3235
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 2.94
+    motor_velocity_limit_rad_s: 4.71  
+    joint_effort_limit_nm: 2.94
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_shoulder_pitch
+    motor: STS3250
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_shoulder_yaw
+    motor: STS3250
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_bicep_pitch
+    motor: STS3235
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 2.94
+    motor_velocity_limit_rad_s: 4.71  
+    joint_effort_limit_nm: 2.94
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_forearm_pitch
+    motor: STS3235
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 2.94
+    motor_velocity_limit_rad_s: 4.71  
+    joint_effort_limit_nm: 2.94
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_shoulder_pitch
+    motor: STS3250
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_shoulder_yaw
+    motor: STS3250
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_bicep_pitch
+    motor: STS3235
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 2.94
+    motor_velocity_limit_rad_s: 4.71  
+    joint_effort_limit_nm: 2.94
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_forearm_pitch
+    motor: STS3235
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 2.94
+    motor_velocity_limit_rad_s: 4.71  
+    joint_effort_limit_nm: 2.94
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_hip_yaw
+    motor: STS3250
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_thigh_pitch
+    motor: STS3250
+    transmission: belt_18_to_30
+    gamma: 1.6667
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 8.17
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_shin_pitch
+    motor: STS3250
+    transmission: belt_18_to_30
+    gamma: 1.6667
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 8.17
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_ankle_roll
+    motor: STS3250
+    transmission: belt_1_to_1
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_left_ankle_pitch
+    motor: STS3250
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_hip_yaw
+    motor: STS3250
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_thigh_pitch
+    motor: STS3250
+    transmission: belt_18_to_30
+    gamma: 1.6667
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 8.17
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_shin_pitch
+    motor: STS3250
+    transmission: belt_18_to_30
+    gamma: 1.6667
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 8.17
+    joint_velocity_limit_rad_s: 4.71
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_ankle_roll
+    motor: STS3250
+    transmission: belt_1_to_1
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+  - joint_name: joint_right_ankle_pitch
+    motor: STS3250
+    transmission: direct
+    gamma: 1.0
+    eta: 1.0
+    command_frame: joint
+    motor_effort_limit_nm: 4.90
+    motor_velocity_limit_rad_s: 7.85
+    joint_effort_limit_nm: 4.90
+    joint_velocity_limit_rad_s: 7.85
+    soft_position_limit_low_rad: null
+    soft_position_limit_high_rad: null
+
+
+
+

@@ -120,9 +120,3 @@ Isaac Sim runs as **uid 1234**. Host dirs it writes must allow that user:
 # or nuclear reset of stale caches:
 # sudo rm -rf ~/docker/isaac-sim && ./prepare-cache.sh
 ```
-
-## What this is not
-
-- Not a full ROS 2 Jazzy stack yet (add later; Lab `ros2` profile historically tracked Humble).
-- Does not vendor Isaac Lab or Isaac Sim binaries into git.
-- `software/sim/sensors/` is reserved for later sensor configs — not required for `flat_v0`.
