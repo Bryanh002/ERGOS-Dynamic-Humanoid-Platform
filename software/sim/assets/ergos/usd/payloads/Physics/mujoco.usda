@@ -162,8 +162,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -174,8 +174,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -186,8 +186,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -198,8 +198,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -210,8 +210,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -222,8 +222,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -234,8 +234,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -246,8 +246,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -258,8 +258,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -270,8 +270,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 2.940000057220459
+            uniform double mjc:forceRange:min = -2.940000057220459
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -282,8 +282,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -294,8 +294,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 8.170000076293945
+            uniform double mjc:forceRange:min = -8.170000076293945
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -306,8 +306,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 8.170000076293945
+            uniform double mjc:forceRange:min = -8.170000076293945
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -318,8 +318,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -330,8 +330,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -342,8 +342,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -354,8 +354,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 8.170000076293945
+            uniform double mjc:forceRange:min = -8.170000076293945
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -366,8 +366,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 8.170000076293945
+            uniform double mjc:forceRange:min = -8.170000076293945
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -378,8 +378,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target
@@ -390,8 +390,8 @@ over "ERGOS"
         {
             uniform double[] mjc:biasPrm = [0, -1.7453292608261108, -0.01745329238474369, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:biasType = "affine"
-            uniform double mjc:forceRange:max = 5
-            uniform double mjc:forceRange:min = -5
+            uniform double mjc:forceRange:max = 4.900000095367432
+            uniform double mjc:forceRange:min = -4.900000095367432
             uniform double[] mjc:gainPrm = [1.7453292608261108, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             uniform token mjc:gainType = "fixed"
             custom rel mjc:target

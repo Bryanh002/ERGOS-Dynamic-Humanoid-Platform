@@ -15,231 +15,234 @@ over "ERGOS"
 {
     over "Geometry"
     {
-        over "base" (
-            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-        )
+        over "base"
         {
-            double[] newton:inertia = [0.0073546, 0.0048684, 0.0056181, -0.000001019199999, 0.00018357, -0.000001870099996]
-            bool newton:selfCollisionEnabled = 0
-            point3f physics:centerOfMass = (-0.0047532, -0.000033037, 0.03665)
-            float3 physics:diagonalInertia = (0.004868395, 0.0055989106, 0.007373794)
-            float physics:mass = 1.746
-            quatf physics:principalAxes = (0.524838, 0.47398323, 0.47259352, 0.5258711)
-
-            over "neck" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+            over "chassis" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI", "NewtonMassAPI"]
             )
             {
-                double[] newton:inertia = [0.000008689, 0.0000065283, 0.0000046311, 1.837e-9, 1.3389e-8, -2.7707e-7]
-                point3f physics:centerOfMass = (-0.00036174, -0.00013936, 0.022835)
-                float3 physics:diagonalInertia = (0.00000459142, 0.0000065679355, 0.000008689045)
-                float physics:mass = 0.020111
-                quatf physics:principalAxes = (-0.70415807, 0.050123755, 0.7064861, -0.050263513)
+                double[] newton:inertia = [0.0073546, 0.0056181, 0.0048684, 0.00018357, 0.0000010192, 0.0000018701]
+                bool newton:selfCollisionEnabled = 0
+                point3f physics:centerOfMass = (-0.0047532, 0.03665, 0.000033037)
+                float3 physics:diagonalInertia = (0.004868395, 0.0055989106, 0.007373794)
+                float physics:mass = 1.746
+                quatf physics:principalAxes = (-0.7060211, -0.037672944, 0.7062732, -0.03595972)
 
-                over "head" (
+                over "neck" (
                     prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                 )
                 {
-                    double[] newton:inertia = [0.00051786, 0.00049496, 0.00018779, -3.2769e-7, 7.1917e-7, -5.9688e-7]
-                    point3f physics:centerOfMass = (-0.002762, 0.042124, -0.018815)
-                    float3 physics:diagonalInertia = (0.00018778727, 0.00049495645, 0.0005178663)
-                    float physics:mass = 0.36948
-                    quatf physics:principalAxes = (-0.70631325, 0.005759114, 0.7078623, 0.0043978426)
-                }
-            }
+                    double[] newton:inertia = [0.000008689, 0.0000065283, 0.0000046311, 1.837e-9, 1.3389e-8, -2.7707e-7]
+                    point3f physics:centerOfMass = (-0.00036174, -0.00013936, 0.022835)
+                    float3 physics:diagonalInertia = (0.00000459142, 0.0000065679355, 0.000008689045)
+                    float physics:mass = 0.020111
+                    quatf physics:principalAxes = (-0.70415807, 0.050123755, 0.7064861, -0.050263513)
 
-            over "left_shoulder" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-            )
-            {
-                double[] newton:inertia = [0.000029563, 0.000042473, 0.000036657, 4.1728e-7, 3.446e-7, -2.7142e-8]
-                point3f physics:centerOfMass = (-0.0088718, 0.00043008, 0.026722)
-                float3 physics:diagonalInertia = (0.00002953279, 0.000036673693, 0.000042486517)
-                float physics:mass = 0.078675
-                quatf physics:principalAxes = (0.7075031, 0.70611054, 0.005728991, -0.028539997)
-
-                over "left_shoulder_bracket" (
-                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-                )
-                {
-                    double[] newton:inertia = [9.9542e-7, 0.0000032515, 0.0000029814, -6.2873e-18, -5.1554e-22, -8.584e-16]
-                    point3f physics:centerOfMass = (2.2204e-15, -1.8685e-9, 0.010756)
-                    float3 physics:diagonalInertia = (9.9542e-7, 0.0000029814, 0.0000032515)
-                    float physics:mass = 0.0092135
-                    quatf physics:principalAxes = (0.70710677, 0.70710677, 9.851997e-13, 9.853832e-13)
-
-                    over "left_bicep" (
+                    over "head" (
                         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                     )
                     {
-                        double[] newton:inertia = [0.000052645, 0.000027465, 0.000050755, -4.2004e-9, 1.178e-9, -9.9404e-8]
-                        point3f physics:centerOfMass = (0.0000017656, -0.031254, -0.01904)
-                        float3 physics:diagonalInertia = (0.000027464575, 0.000050755425, 0.000052645002)
-                        float physics:mass = 0.071421
-                        quatf physics:principalAxes = (0.49913198, 0.5009497, 0.49873173, 0.50118196)
-
-                        over "left_forearm" (
-                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-                        )
-                        {
-                            double[] newton:inertia = [0.000056804, 0.000026764, 0.000056177, -2.1366e-9, 1.3843e-9, -8.3527e-8]
-                            point3f physics:centerOfMass = (0.0000013265, -0.020685, -0.017736)
-                            float3 physics:diagonalInertia = (0.000026763762, 0.000056177236, 0.000056804005)
-                            float physics:mass = 0.075323
-                            quatf physics:principalAxes = (0.49986234, 0.5001731, 0.49871618, 0.50124514)
-                        }
+                        double[] newton:inertia = [0.00051786, 0.00049496, 0.00018779, -3.2769e-7, 7.1917e-7, -5.9688e-7]
+                        point3f physics:centerOfMass = (-0.002762, 0.042124, -0.018815)
+                        float3 physics:diagonalInertia = (0.00018778727, 0.00049495645, 0.0005178663)
+                        float physics:mass = 0.36948
+                        quatf physics:principalAxes = (-0.70631325, 0.005759114, 0.7078623, 0.0043978426)
                     }
                 }
-            }
 
-            over "right_shoulder" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-            )
-            {
-                double[] newton:inertia = [0.00003168, 0.000045161, 0.000038178, -4.3042e-7, 1.7384e-7, -1.1029e-10]
-                point3f physics:centerOfMass = (0.0084918, 0.00043165, 0.027593)
-                float3 physics:diagonalInertia = (0.00003166164, 0.00003818263, 0.000045174733)
-                float physics:mass = 0.084539
-                quatf physics:principalAxes = (0.70739, 0.7065181, 0.020689962, 0.001852635)
-
-                over "right_shoulder_bracket" (
+                over "left_shoulder" (
                     prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                 )
                 {
-                    double[] newton:inertia = [0.0000032512, 9.9575e-7, 0.0000029814, -2.7373e-8, 8.5834e-16, -1.0414e-17]
-                    point3f physics:centerOfMass = (1.8683e-9, -2.2785e-11, 0.010756)
-                    float3 physics:diagonalInertia = (9.954178e-7, 0.0000029814, 0.0000032515322)
-                    float physics:mass = 0.0092135
-                    quatf physics:principalAxes = (0.5030243, 0.5030243, 0.4969573, 0.49695733)
+                    double[] newton:inertia = [0.000029563, 0.000042473, 0.000036657, 4.1728e-7, 3.446e-7, -2.7142e-8]
+                    point3f physics:centerOfMass = (-0.0088718, 0.00043008, 0.026722)
+                    float3 physics:diagonalInertia = (0.00002953279, 0.000036673693, 0.000042486517)
+                    float physics:mass = 0.078675
+                    quatf physics:principalAxes = (0.7075031, 0.70611054, 0.005728991, -0.028539997)
 
-                    over "right_bicep" (
+                    over "left_shoulder_bracket" (
                         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                     )
                     {
-                        double[] newton:inertia = [0.000052645, 0.000027465, 0.000050755, -4.1881e-9, 1.1781e-9, -9.9404e-8]
-                        point3f physics:centerOfMass = (0.0000017808, -0.031254, -0.01904)
-                        float3 physics:diagonalInertia = (0.000027464575, 0.000050755425, 0.000052645002)
-                        float physics:mass = 0.071421
-                        quatf physics:principalAxes = (0.49913186, 0.50094956, 0.49873185, 0.5011821)
+                        double[] newton:inertia = [9.9542e-7, 0.0000032515, 0.0000029814, -6.2873e-18, -5.1554e-22, -8.584e-16]
+                        point3f physics:centerOfMass = (2.2204e-15, -1.8685e-9, 0.010756)
+                        float3 physics:diagonalInertia = (9.9542e-7, 0.0000029814, 0.0000032515)
+                        float physics:mass = 0.0092135
+                        quatf physics:principalAxes = (0.70710677, 0.70710677, 9.851997e-13, 9.853832e-13)
 
-                        over "right_forearm" (
+                        over "left_bicep" (
                             prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                         )
                         {
-                            double[] newton:inertia = [0.000056791, 0.000026774, 0.000056174, -5.1007e-7, -4.8283e-9, -8.3501e-8]
-                            point3f physics:centerOfMass = (-0.00054937, -0.020679, -0.017736)
-                            float3 physics:diagonalInertia = (0.000026765098, 0.00005617422, 0.000056799683)
-                            float physics:mass = 0.075323
-                            quatf physics:principalAxes = (0.50214565, 0.50630283, 0.4963697, 0.49510032)
-                        }
-                    }
-                }
-            }
+                            double[] newton:inertia = [0.000052645, 0.000027465, 0.000050755, -4.2004e-9, 1.178e-9, -9.9404e-8]
+                            point3f physics:centerOfMass = (0.0000017656, -0.031254, -0.01904)
+                            float3 physics:diagonalInertia = (0.000027464575, 0.000050755425, 0.000052645002)
+                            float physics:mass = 0.071421
+                            quatf physics:principalAxes = (0.49913198, 0.5009497, 0.49873173, 0.50118196)
 
-            over "left_hip" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-            )
-            {
-                double[] newton:inertia = [0.0001073, 0.000074885, 0.000093872, 0.0000028219, 1.7767e-8, -0.0000038175]
-                point3f physics:centerOfMass = (-0.0013119, 0.0031634, 0.023242)
-                float3 physics:diagonalInertia = (0.00007391564, 0.000094590236, 0.00010755113)
-                float physics:mass = 0.12698
-                quatf physics:principalAxes = (0.4210436, 0.5303815, 0.48003626, 0.55765843)
-
-                over "left_thigh" (
-                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-                )
-                {
-                    double[] newton:inertia = [0.00017183, 0.000066111, 0.00014226, -2.5296e-7, -1.0892e-7, -0.0000096002]
-                    point3f physics:centerOfMass = (0.000082735, -0.038837, -0.026172)
-                    float3 physics:diagonalInertia = (0.000064918684, 0.00014345146, 0.00017183086)
-                    float physics:mass = 0.12352
-                    quatf physics:principalAxes = (0.46805093, 0.5311921, 0.46832928, 0.52861226)
-
-                    over "left_shin" (
-                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-                    )
-                    {
-                        double[] newton:inertia = [0.00035929, 0.00019108, 0.00039852, -0.000017215, -0.0000028302, -0.00002203]
-                        point3f physics:centerOfMass = (-0.0061427, -0.051817, -0.032087)
-                        float3 physics:diagonalInertia = (0.00018700553, 0.00036102496, 0.0004008595)
-                        float physics:mass = 0.24704
-                        quatf physics:principalAxes = (-0.029544508, 0.74122727, 0.66917497, 0.043750644)
-
-                        over "left_ankle" (
-                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-                        )
-                        {
-                            double[] newton:inertia = [0.000017209, 0.00001838, 0.0000085674, 2.5632e-7, 1.1047e-7, -1.6142e-7]
-                            point3f physics:centerOfMass = (-0.00019073, 0.0002727, 0.031828)
-                            float3 physics:diagonalInertia = (0.000008563224, 0.000017157668, 0.000018435509)
-                            float physics:mass = 0.0412
-                            quatf physics:principalAxes = (-0.43870828, 0.5485426, 0.45383906, 0.5483303)
-
-                            over "left_foot" (
+                            over "left_forearm" (
                                 prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                             )
                             {
-                                double[] newton:inertia = [0.0000771444970229196, 0.000317170401944475, 0.00026914440766997, 0.00000819223267963138, 1.84410539386369e-7, -7.6214531617226e-10]
-                                point3f physics:centerOfMass = (0.02000868, -0.036022544, -0.018750904)
-                                float3 physics:diagonalInertia = (0.00007686504, 0.00026914457, 0.00031744968)
-                                float physics:mass = 0.2125594
-                                quatf physics:principalAxes = (0.7069579, 0.70705026, -0.0117095355, -0.012385931)
+                                double[] newton:inertia = [0.000056804, 0.000026764, 0.000056177, -2.1366e-9, 1.3843e-9, -8.3527e-8]
+                                point3f physics:centerOfMass = (0.0000013265, -0.020685, -0.017736)
+                                float3 physics:diagonalInertia = (0.000026763762, 0.000056177236, 0.000056804005)
+                                float physics:mass = 0.075323
+                                quatf physics:principalAxes = (0.49986234, 0.5001731, 0.49871618, 0.50124514)
                             }
                         }
                     }
                 }
-            }
 
-            over "right_hip" (
-                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
-            )
-            {
-                double[] newton:inertia = [0.00010725, 0.000074866, 0.000093835, -0.000002831, -2.1327e-8, -0.0000036587]
-                point3f physics:centerOfMass = (0.001313, 0.0031438, 0.023238)
-                float3 physics:diagonalInertia = (0.00007395142, 0.000094497394, 0.00010750219)
-                float physics:mass = 0.12697
-                quatf physics:principalAxes = (0.48162884, 0.5565541, 0.4232363, 0.5283486)
-
-                over "right_thigh" (
+                over "right_shoulder" (
                     prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                 )
                 {
-                    double[] newton:inertia = [0.00016945, 0.000064415, 0.00014068, -3.0317e-7, 1.2237e-7, 0.0000093796]
-                    point3f physics:centerOfMass = (0.000091192, -0.038807, -0.042455)
-                    float3 physics:diagonalInertia = (0.00006327743, 0.00014181637, 0.0001694512)
-                    float physics:mass = 0.12166
-                    quatf physics:principalAxes = (0.53073, 0.46884146, 0.52771384, 0.46907505)
+                    double[] newton:inertia = [0.00003168, 0.000045161, 0.000038178, -4.3042e-7, 1.7384e-7, -1.1029e-10]
+                    point3f physics:centerOfMass = (0.0084918, 0.00043165, 0.027593)
+                    float3 physics:diagonalInertia = (0.00003166164, 0.00003818263, 0.000045174733)
+                    float physics:mass = 0.084539
+                    quatf physics:principalAxes = (0.70739, 0.7065181, 0.020689962, 0.001852635)
 
-                    over "right_shin" (
+                    over "right_shoulder_bracket" (
                         prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                     )
                     {
-                        double[] newton:inertia = [0.00035262, 0.00018979, 0.00039136, -0.000018606, 0.0000028546, 0.000021766]
-                        point3f physics:centerOfMass = (-0.0062221, -0.051233, -0.035841)
-                        float3 physics:diagonalInertia = (0.0001853525, 0.000354715, 0.0003937025)
-                        float physics:mass = 0.24329
-                        quatf physics:principalAxes = (0.03158252, 0.74488986, 0.6650562, -0.0429166)
+                        double[] newton:inertia = [0.0000032512, 9.9575e-7, 0.0000029814, -2.7373e-8, 8.5834e-16, -1.0414e-17]
+                        point3f physics:centerOfMass = (1.8683e-9, -2.2785e-11, 0.010756)
+                        float3 physics:diagonalInertia = (9.954178e-7, 0.0000029814, 0.0000032515322)
+                        float physics:mass = 0.0092135
+                        quatf physics:principalAxes = (0.5030243, 0.5030243, 0.4969573, 0.49695733)
 
-                        over "right_ankle" (
+                        over "right_bicep" (
                             prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                         )
                         {
-                            double[] newton:inertia = [0.000017179, 0.000018314, 0.0000085156, -2.564e-7, -1.0874e-7, -1.6463e-7]
-                            point3f physics:centerOfMass = (0.00018665, 0.0002924, 0.031797)
-                            float3 physics:diagonalInertia = (0.00000851136, 0.00001712607, 0.00001837117)
-                            float physics:mass = 0.041061
-                            quatf physics:principalAxes = (-0.5495018, 0.4522969, 0.54994655, 0.43707448)
+                            double[] newton:inertia = [0.000052645, 0.000027465, 0.000050755, -4.1881e-9, 1.1781e-9, -9.9404e-8]
+                            point3f physics:centerOfMass = (0.0000017808, -0.031254, -0.01904)
+                            float3 physics:diagonalInertia = (0.000027464575, 0.000050755425, 0.000052645002)
+                            float physics:mass = 0.071421
+                            quatf physics:principalAxes = (0.49913186, 0.50094956, 0.49873185, 0.5011821)
 
-                            over "right_foot" (
+                            over "right_forearm" (
                                 prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
                             )
                             {
-                                double[] newton:inertia = [0.0000771444970229197, 0.000317170401944475, 0.000269144407669971, -0.00000819223267963139, 1.8441053938637e-7, 7.6214531617226e-10]
-                                point3f physics:centerOfMass = (-0.02000868, -0.03602254, -0.018649096)
-                                float3 physics:diagonalInertia = (0.00007686504, 0.00026914457, 0.00031744968)
-                                float physics:mass = 0.2125594
-                                quatf physics:principalAxes = (0.70705026, 0.7069579, 0.012385931, 0.0117095355)
+                                double[] newton:inertia = [0.000056791, 0.000026774, 0.000056174, -5.1007e-7, -4.8283e-9, -8.3501e-8]
+                                point3f physics:centerOfMass = (-0.00054937, -0.020679, -0.017736)
+                                float3 physics:diagonalInertia = (0.000026765098, 0.00005617422, 0.000056799683)
+                                float physics:mass = 0.075323
+                                quatf physics:principalAxes = (0.50214565, 0.50630283, 0.4963697, 0.49510032)
+                            }
+                        }
+                    }
+                }
+
+                over "left_hip" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.0001073, 0.000074885, 0.000093872, 0.0000028219, 1.7767e-8, -0.0000038175]
+                    point3f physics:centerOfMass = (-0.0013119, 0.0031634, 0.023242)
+                    float3 physics:diagonalInertia = (0.00007391564, 0.000094590236, 0.00010755113)
+                    float physics:mass = 0.12698
+                    quatf physics:principalAxes = (0.4210436, 0.5303815, 0.48003626, 0.55765843)
+
+                    over "left_thigh" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.00017183, 0.000066111, 0.00014226, -2.5296e-7, -1.0892e-7, -0.0000096002]
+                        point3f physics:centerOfMass = (0.000082735, -0.038837, -0.026172)
+                        float3 physics:diagonalInertia = (0.000064918684, 0.00014345146, 0.00017183086)
+                        float physics:mass = 0.12352
+                        quatf physics:principalAxes = (0.46805093, 0.5311921, 0.46832928, 0.52861226)
+
+                        over "left_shin" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.00035929, 0.00019108, 0.00039852, -0.000017215, -0.0000028302, -0.00002203]
+                            point3f physics:centerOfMass = (-0.0061427, -0.051817, -0.032087)
+                            float3 physics:diagonalInertia = (0.00018700553, 0.00036102496, 0.0004008595)
+                            float physics:mass = 0.24704
+                            quatf physics:principalAxes = (-0.029544508, 0.74122727, 0.66917497, 0.043750644)
+
+                            over "left_ankle" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.000017209, 0.00001838, 0.0000085674, 2.5632e-7, 1.1047e-7, -1.6142e-7]
+                                point3f physics:centerOfMass = (-0.00019073, 0.0002727, 0.031828)
+                                float3 physics:diagonalInertia = (0.000008563224, 0.000017157668, 0.000018435509)
+                                float physics:mass = 0.0412
+                                quatf physics:principalAxes = (-0.43870828, 0.5485426, 0.45383906, 0.5483303)
+
+                                over "left_foot" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.0000771444970229196, 0.000317170401944475, 0.00026914440766997, 0.00000819223267963138, 1.84410539386369e-7, -7.6214531617226e-10]
+                                    point3f physics:centerOfMass = (0.02000868, -0.036022544, -0.018750904)
+                                    float3 physics:diagonalInertia = (0.00007686504, 0.00026914457, 0.00031744968)
+                                    float physics:mass = 0.2125594
+                                    quatf physics:principalAxes = (0.7069579, 0.70705026, -0.0117095355, -0.012385931)
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "right_hip" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                )
+                {
+                    double[] newton:inertia = [0.00010725, 0.000074866, 0.000093835, -0.000002831, -2.1327e-8, -0.0000036587]
+                    point3f physics:centerOfMass = (0.001313, 0.0031438, 0.023238)
+                    float3 physics:diagonalInertia = (0.00007395142, 0.000094497394, 0.00010750219)
+                    float physics:mass = 0.12697
+                    quatf physics:principalAxes = (0.48162884, 0.5565541, 0.4232363, 0.5283486)
+
+                    over "right_thigh" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                    )
+                    {
+                        double[] newton:inertia = [0.00016945, 0.000064415, 0.00014068, -3.0317e-7, 1.2237e-7, 0.0000093796]
+                        point3f physics:centerOfMass = (0.000091192, -0.038807, -0.042455)
+                        float3 physics:diagonalInertia = (0.00006327743, 0.00014181637, 0.0001694512)
+                        float physics:mass = 0.12166
+                        quatf physics:principalAxes = (0.53073, 0.46884146, 0.52771384, 0.46907505)
+
+                        over "right_shin" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                        )
+                        {
+                            double[] newton:inertia = [0.00035262, 0.00018979, 0.00039136, -0.000018606, 0.0000028546, 0.000021766]
+                            point3f physics:centerOfMass = (-0.0062221, -0.051233, -0.035841)
+                            float3 physics:diagonalInertia = (0.0001853525, 0.000354715, 0.0003937025)
+                            float physics:mass = 0.24329
+                            quatf physics:principalAxes = (0.03158252, 0.74488986, 0.6650562, -0.0429166)
+
+                            over "right_ankle" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                            )
+                            {
+                                double[] newton:inertia = [0.000017179, 0.000018314, 0.0000085156, -2.564e-7, -1.0874e-7, -1.6463e-7]
+                                point3f physics:centerOfMass = (0.00018665, 0.0002924, 0.031797)
+                                float3 physics:diagonalInertia = (0.00000851136, 0.00001712607, 0.00001837117)
+                                float physics:mass = 0.041061
+                                quatf physics:principalAxes = (-0.5495018, 0.4522969, 0.54994655, 0.43707448)
+
+                                over "right_foot" (
+                                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "NewtonMassAPI"]
+                                )
+                                {
+                                    double[] newton:inertia = [0.0000771444970229197, 0.000317170401944475, 0.000269144407669971, -0.00000819223267963139, 1.8441053938637e-7, 7.6214531617226e-10]
+                                    point3f physics:centerOfMass = (-0.02000868, -0.03602254, -0.018649096)
+                                    float3 physics:diagonalInertia = (0.00007686504, 0.00026914457, 0.00031744968)
+                                    float physics:mass = 0.2125594
+                                    quatf physics:principalAxes = (0.70705026, 0.7069579, 0.012385931, 0.0117095355)
+                                }
                             }
                         }
                     }
@@ -255,22 +258,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 2.94
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/neck>
-            point3f physics:localPos0 = (-0.0084335, 0, 0.11052)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/neck>
+            point3f physics:localPos0 = (-0.0084335, 0.11052, 0)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot0 = (0.70710546, -0.7071081, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -45.000107
+            float physics:upperLimit = 45.000107
+            custom float urdf:limit:effort = 2.94
         }
 
         def PhysicsRevoluteJoint "joint_neck_pitch" (
@@ -278,22 +281,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 2.94
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/neck>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/neck>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/neck/head>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/neck/head>
             point3f physics:localPos0 = (-0.00039252, -0.01915, 0.04146)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.70710546, 0.7071081, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -30.00007
+            float physics:upperLimit = 30.00007
+            custom float urdf:limit:effort = 2.94
         }
 
         def PhysicsRevoluteJoint "joint_left_shoulder_pitch" (
@@ -301,22 +304,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_shoulder>
-            point3f physics:localPos0 = (-0.0088238, -0.08535, 0.09754)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_shoulder>
+            point3f physics:localPos0 = (-0.0088238, 0.09754, 0.08535)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0.70710677, 0.70710677, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
             float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:upperLimit = 129.9984
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_left_shoulder_yaw" (
@@ -324,22 +327,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/left_shoulder>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/left_shoulder>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_shoulder/left_shoulder_bracket>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_shoulder/left_shoulder_bracket>
             point3f physics:localPos0 = (1.7347235e-18, -0.01915, 0.028435)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.49999815, 0.5, 0.5, -0.50000185)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
+            float physics:lowerLimit = -20.001957
             float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_left_bicep_pitch" (
@@ -347,22 +350,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 2.94
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/left_shoulder/left_shoulder_bracket>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/left_shoulder/left_shoulder_bracket>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_shoulder/left_shoulder_bracket/left_bicep>
-            point3f physics:localPos0 = (-0.0186, -1.7347235e-18, 0.0284)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_shoulder/left_shoulder_bracket/left_bicep>
+            point3f physics:localPos0 = (-0.0186, 0, 0.0284)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.49999815, -0.5, -0.50000185, 0.5)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -39.998184
+            float physics:upperLimit = 39.998184
+            custom float urdf:limit:effort = 2.94
         }
 
         def PhysicsRevoluteJoint "joint_left_forearm_pitch" (
@@ -370,22 +373,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 2.94
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/left_shoulder/left_shoulder_bracket/left_bicep>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/left_shoulder/left_shoulder_bracket/left_bicep>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_shoulder/left_shoulder_bracket/left_bicep/left_forearm>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_shoulder/left_shoulder_bracket/left_bicep/left_forearm>
             point3f physics:localPos0 = (0, -0.08663, -0.000625)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (1, 0, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -39.998184
+            float physics:upperLimit = 39.998184
+            custom float urdf:limit:effort = 2.94
         }
 
         def PhysicsRevoluteJoint "joint_right_shoulder_pitch" (
@@ -393,22 +396,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_shoulder>
-            point3f physics:localPos0 = (-0.00882, 0.08535, 0.09754)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_shoulder>
+            point3f physics:localPos0 = (-0.00882, 0.09754, -0.08535)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0.0000025975028, -0.0000025971938, 0.7071094, 0.7071042)
-            quatf physics:localRot1 = (1, 0, 0, 0)
+            quatf physics:localRot0 = (-0.0000036732051, -1.34923435e-11, 0.0000036732051, 1)
+            quatf physics:localRot1 = (0, -1, 0, 0)
             float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:upperLimit = 129.9984
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_right_shoulder_yaw" (
@@ -416,22 +419,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/right_shoulder>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/right_shoulder>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_shoulder/right_shoulder_bracket>
-            point3f physics:localPos0 = (0, -0.01915, 0.028435)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_shoulder/right_shoulder_bracket>
+            point3f physics:localPos0 = (1.7347235e-18, -0.01915, 0.028435)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (-0.0000025973434, 0.000002597353, -0.7071081, 0.70710546)
-            quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
+            quatf physics:localRot0 = (0.000002597353, 0.0000025973434, -0.70710546, -0.7071081)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -20.001957
             float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_right_bicep_pitch" (
@@ -439,22 +442,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 2.94
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/right_shoulder/right_shoulder_bracket>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/right_shoulder/right_shoulder_bracket>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_shoulder/right_shoulder_bracket/right_bicep>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_shoulder/right_shoulder_bracket/right_bicep>
             point3f physics:localPos0 = (-0.00022569, -0.018599, 0.0284)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (-0.0018686756, 0.0066820113, 0.7070765, -0.707103)
-            quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            quatf physics:localRot0 = (0.0066820113, 0.0018686756, 0.707103, 0.7070765)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -39.998184
+            float physics:upperLimit = 39.998184
+            custom float urdf:limit:effort = 2.94
         }
 
         def PhysicsRevoluteJoint "joint_right_forearm_pitch" (
@@ -462,22 +465,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 2.94
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/right_shoulder/right_shoulder_bracket/right_bicep>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/right_shoulder/right_shoulder_bracket/right_bicep>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_shoulder/right_shoulder_bracket/right_bicep/right_forearm>
-            point3f physics:localPos0 = (-8.6736174e-19, -0.08663, -0.000575)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_shoulder/right_shoulder_bracket/right_bicep/right_forearm>
+            point3f physics:localPos0 = (-1.7347235e-18, -0.08663, -0.000575)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0.9999942, -3.099463e-17, -6.331741e-17, -0.0034004806)
-            quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            quatf physics:localRot0 = (-9.405115e-17, -0.9999942, 0.0034004806, -4.1199683e-18)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -39.998184
+            float physics:upperLimit = 39.998184
+            custom float urdf:limit:effort = 2.94
         }
 
         def PhysicsRevoluteJoint "joint_left_hip_yaw" (
@@ -485,22 +488,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_hip>
-            point3f physics:localPos0 = (-0.0088212, -0.044065, -0.0298)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_hip>
+            point3f physics:localPos0 = (-0.0088212, -0.0298, 0.044065)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (-0.0000018367949, 1, 0, 0)
+            quatf physics:localRot0 = (0.70710546, 0.7071081, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
+            float physics:lowerLimit = -15.000035
             float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_left_thigh_pitch" (
@@ -508,22 +511,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 8.17
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/left_hip>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/left_hip>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_hip/left_thigh>
-            point3f physics:localPos0 = (-1.7347235e-18, 0.03695, 0.058035)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_hip/left_thigh>
+            point3f physics:localPos0 = (0, 0.03695, 0.058035)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.70710546, -0.7071081, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -20.001957
+            float physics:upperLimit = 60.00014
+            custom float urdf:limit:effort = 8.17
         }
 
         def PhysicsRevoluteJoint "joint_left_shin_pitch" (
@@ -531,22 +534,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 8.17
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/left_hip/left_thigh>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/left_hip/left_thigh>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_hip/left_thigh/left_shin>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_hip/left_thigh/left_shin>
             point3f physics:localPos0 = (0, -0.087165, -0.00025)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (1, 0, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -69.99825
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.17
         }
 
         def PhysicsRevoluteJoint "joint_left_ankle_roll" (
@@ -554,22 +557,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/left_hip/left_thigh/left_shin>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/left_hip/left_thigh/left_shin>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_hip/left_thigh/left_shin/left_ankle>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_hip/left_thigh/left_shin/left_ankle>
             point3f physics:localPos0 = (-0.0458, -0.11782, -0.033954)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0.70710546, 5.551115e-17, 0.7071081, -5.551115e-17)
-            quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            quatf physics:localRot0 = (0, -0.70710546, 0, 0.7071081)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -24.998148
+            float physics:upperLimit = 24.998148
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_left_ankle_pitch" (
@@ -577,22 +580,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/left_hip/left_thigh/left_shin/left_ankle>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/left_hip/left_thigh/left_shin/left_ankle>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/left_hip/left_thigh/left_shin/left_ankle/left_foot>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/left_hip/left_thigh/left_shin/left_ankle/left_foot>
             point3f physics:localPos0 = (-0.019205, -0.012112, 0.045935)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0.70710546, -5.551115e-17, -0.7071081, 5.551115e-17)
+            quatf physics:localRot0 = (0.70710546, 3.9936083e-30, -0.7071081, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -30.00007
+            float physics:upperLimit = 30.00007
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_right_hip_yaw" (
@@ -600,22 +603,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_hip>
-            point3f physics:localPos0 = (-0.0088212, 0.044065, -0.0298)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_hip>
+            point3f physics:localPos0 = (-0.0088212, -0.0298, -0.044065)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0.0000036732051, 1.983565e-10, 1, 0.0000018367949)
+            quatf physics:localRot0 = (0.0000025973434, -0.000002597353, 0.7071081, -0.70710546)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
+            float physics:lowerLimit = -15.000035
             float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_right_thigh_pitch" (
@@ -623,22 +626,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 8.17
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/right_hip>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/right_hip>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_hip/right_thigh>
-            point3f physics:localPos0 = (1.7347235e-18, -0.03145, 0.058035)
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_hip/right_thigh>
+            point3f physics:localPos0 = (-1.7347235e-18, -0.03145, 0.058035)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (0.0000025973434, -0.000002597353, -0.7071081, 0.70710546)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -20.001957
+            float physics:upperLimit = 60.00014
+            custom float urdf:limit:effort = 8.17
         }
 
         def PhysicsRevoluteJoint "joint_right_shin_pitch" (
@@ -646,22 +649,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 8.17
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 269.86313
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/right_hip/right_thigh>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/right_hip/right_thigh>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_hip/right_thigh/right_shin>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_hip/right_thigh/right_shin>
             point3f physics:localPos0 = (-1.7347235e-18, -0.087165, -0.00025)
             point3f physics:localPos1 = (0, 0, 0)
             quatf physics:localRot0 = (1, 0, 0, 0)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -69.99825
+            float physics:upperLimit = 0
+            custom float urdf:limit:effort = 8.17
         }
 
         def PhysicsRevoluteJoint "joint_right_ankle_roll" (
@@ -669,22 +672,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/right_hip/right_thigh/right_shin>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/right_hip/right_thigh/right_shin>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_hip/right_thigh/right_shin/right_ankle>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_hip/right_thigh/right_shin/right_ankle>
             point3f physics:localPos0 = (-0.045804, -0.11769, -0.033946)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0.70710546, -1.113103e-16, 0.7071081, 5.551115e-17)
+            quatf physics:localRot0 = (0.70710546, 9.031531e-17, 0.7071081, -5.551115e-17)
             quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            float physics:lowerLimit = -24.998148
+            float physics:upperLimit = 24.998148
+            custom float urdf:limit:effort = 4.9
         }
 
         def PhysicsRevoluteJoint "joint_right_ankle_pitch" (
@@ -692,22 +695,22 @@ over "ERGOS"
         )
         {
             float drive:angular:physics:damping = 0.017453292
-            float drive:angular:physics:maxForce = 5
+            float drive:angular:physics:maxForce = 4.9
             float drive:angular:physics:stiffness = 1.7453293
             uniform token drive:angular:physics:type = "force"
-            float newton:velocityLimit = 343.7747
+            float newton:velocityLimit = 449.77188
             uniform token physics:axis = "Z"
             custom rel physics:body0
-            append rel physics:body0 = </ERGOS/Geometry/base/right_hip/right_thigh/right_shin/right_ankle>
+            append rel physics:body0 = </ERGOS/Geometry/base/chassis/right_hip/right_thigh/right_shin/right_ankle>
             custom rel physics:body1
-            append rel physics:body1 = </ERGOS/Geometry/base/right_hip/right_thigh/right_shin/right_ankle/right_foot>
+            append rel physics:body1 = </ERGOS/Geometry/base/chassis/right_hip/right_thigh/right_shin/right_ankle/right_foot>
             point3f physics:localPos0 = (0.019205, -0.012112, 0.045935)
             point3f physics:localPos1 = (0, 0, 0)
-            quatf physics:localRot0 = (0.70710546, -5.97946e-17, 0.7071081, 2.7755576e-16)
-            quatf physics:localRot1 = (1, 0, 0, 0)
-            float physics:lowerLimit = -90.00021
-            float physics:upperLimit = 90.00021
-            custom float urdf:limit:effort = 5
+            quatf physics:localRot0 = (-7.6012737e-17, -0.70710546, 5.551115e-17, 0.7071081)
+            quatf physics:localRot1 = (0, -1, 0, 0)
+            float physics:lowerLimit = -30.00007
+            float physics:upperLimit = 30.00007
+            custom float urdf:limit:effort = 4.9
         }
     }
 }

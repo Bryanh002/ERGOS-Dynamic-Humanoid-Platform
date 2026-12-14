@@ -13,10 +13,13 @@ meta:
     type: HTD-3M
     teeth_driver: 18
     teeth_driven: 18
-    gamma: 1
-    notes: "Motion Translation"
+    gamma: 1.0
+    notes: "Motion translation."
+  soft_limits_notes: >
+    v1 operational RoM for flat-ground locomotion. Not full mechanical travel.
+    IdealPD also needs armature>0 in spawn (see spawn_ergos.py).
   status: draft
-
+  
 joints:
   - joint_name: joint_neck_yaw
     motor: STS3235
@@ -25,11 +28,11 @@ joints:
     eta: 1.0
     command_frame: joint
     motor_effort_limit_nm: 2.94
-    motor_velocity_limit_rad_s: 4.71  
+    motor_velocity_limit_rad_s: 4.71
     joint_effort_limit_nm: 2.94
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.7854
+    soft_position_limit_high_rad: 0.7854
 
   - joint_name: joint_neck_pitch
     motor: STS3235
@@ -38,11 +41,11 @@ joints:
     eta: 1.0
     command_frame: joint
     motor_effort_limit_nm: 2.94
-    motor_velocity_limit_rad_s: 4.71  
+    motor_velocity_limit_rad_s: 4.71
     joint_effort_limit_nm: 2.94
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.5236
+    soft_position_limit_high_rad: 0.5236
 
   - joint_name: joint_left_shoulder_pitch
     motor: STS3250
@@ -54,8 +57,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -1.5708
+    soft_position_limit_high_rad: 2.2689
 
   - joint_name: joint_left_shoulder_yaw
     motor: STS3250
@@ -67,8 +70,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.3491
+    soft_position_limit_high_rad: 1.5708
 
   - joint_name: joint_left_bicep_pitch
     motor: STS3235
@@ -77,11 +80,11 @@ joints:
     eta: 1.0
     command_frame: joint
     motor_effort_limit_nm: 2.94
-    motor_velocity_limit_rad_s: 4.71  
+    motor_velocity_limit_rad_s: 4.71
     joint_effort_limit_nm: 2.94
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.6981
+    soft_position_limit_high_rad: 0.6981
 
   - joint_name: joint_left_forearm_pitch
     motor: STS3235
@@ -90,11 +93,11 @@ joints:
     eta: 1.0
     command_frame: joint
     motor_effort_limit_nm: 2.94
-    motor_velocity_limit_rad_s: 4.71  
+    motor_velocity_limit_rad_s: 4.71
     joint_effort_limit_nm: 2.94
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.6981
+    soft_position_limit_high_rad: 0.6981
 
   - joint_name: joint_right_shoulder_pitch
     motor: STS3250
@@ -106,8 +109,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: 2.2689
+    soft_position_limit_high_rad: -1.5708
 
   - joint_name: joint_right_shoulder_yaw
     motor: STS3250
@@ -119,8 +122,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: 1.5708
+    soft_position_limit_high_rad: -0.3491
 
   - joint_name: joint_right_bicep_pitch
     motor: STS3235
@@ -129,11 +132,11 @@ joints:
     eta: 1.0
     command_frame: joint
     motor_effort_limit_nm: 2.94
-    motor_velocity_limit_rad_s: 4.71  
+    motor_velocity_limit_rad_s: 4.71
     joint_effort_limit_nm: 2.94
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.6981
+    soft_position_limit_high_rad: 0.6981
 
   - joint_name: joint_right_forearm_pitch
     motor: STS3235
@@ -142,11 +145,11 @@ joints:
     eta: 1.0
     command_frame: joint
     motor_effort_limit_nm: 2.94
-    motor_velocity_limit_rad_s: 4.71  
+    motor_velocity_limit_rad_s: 4.71
     joint_effort_limit_nm: 2.94
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.6981
+    soft_position_limit_high_rad: 0.6981
 
   - joint_name: joint_left_hip_yaw
     motor: STS3250
@@ -158,8 +161,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.2618
+    soft_position_limit_high_rad: 1.5708
 
   - joint_name: joint_left_thigh_pitch
     motor: STS3250
@@ -171,8 +174,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 8.17
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.3491
+    soft_position_limit_high_rad: 1.0472
 
   - joint_name: joint_left_shin_pitch
     motor: STS3250
@@ -184,8 +187,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 8.17
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -1.2217
+    soft_position_limit_high_rad: 0.0
 
   - joint_name: joint_left_ankle_roll
     motor: STS3250
@@ -197,8 +200,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.4363
+    soft_position_limit_high_rad: 0.4363
 
   - joint_name: joint_left_ankle_pitch
     motor: STS3250
@@ -210,8 +213,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.5236
+    soft_position_limit_high_rad: 0.5236
 
   - joint_name: joint_right_hip_yaw
     motor: STS3250
@@ -223,8 +226,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: 1.5708
+    soft_position_limit_high_rad: -0.2618
 
   - joint_name: joint_right_thigh_pitch
     motor: STS3250
@@ -236,8 +239,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 8.17
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.3491
+    soft_position_limit_high_rad: 1.0472
 
   - joint_name: joint_right_shin_pitch
     motor: STS3250
@@ -249,8 +252,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 8.17
     joint_velocity_limit_rad_s: 4.71
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -1.2217
+    soft_position_limit_high_rad: 0.0
 
   - joint_name: joint_right_ankle_roll
     motor: STS3250
@@ -262,8 +265,8 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
+    soft_position_limit_low_rad: -0.4363
+    soft_position_limit_high_rad: 0.4363
 
   - joint_name: joint_right_ankle_pitch
     motor: STS3250
@@ -275,9 +278,5 @@ joints:
     motor_velocity_limit_rad_s: 7.85
     joint_effort_limit_nm: 4.90
     joint_velocity_limit_rad_s: 7.85
-    soft_position_limit_low_rad: null
-    soft_position_limit_high_rad: null
-
-
-
-
+    soft_position_limit_low_rad: -0.5236
+    soft_position_limit_high_rad: 0.5236

@@ -4,7 +4,7 @@
         string creator = "URDF USD Converter v0.3.2"
     }
     defaultPrim = "ERGOS"
-    doc = """Generated from Composed Stage of root layer /workspace/isaaclab/data_storage/ergos_repo_sim/assets/ergos/usd/ergos_1/payloads/base.usd
+    doc = """Generated from Composed Stage of root layer /workspace/isaaclab/data_storage/ergos_sim/assets/ergos/usd/ergos/payloads/base.usd
 """
     endTimeCode = 1000000
     kilogramsPerUnit = 1
@@ -24,7 +24,7 @@ def Xform "ERGOS" (
     kind = "component"
 )
 {
-    float3[] extentsHint = [(-0.0709, -0.13718534, -0.35704216), (0.08606388, 0.1374266, 0.22209029), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.0709, -0.13718534, -0.35704216), (0.08606388, 0.1374266, 0.22209029)]
+    float3[] extentsHint = [(-0.0709, -0.13718534, -0.35704216), (0.08606388, 0.1374266, 0.22209008), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.0709, -0.13718534, -0.35704216), (0.08606388, 0.1374266, 0.22209008)]
     custom rel isaac:physics:robotJoints
     custom rel isaac:physics:robotLinks
     custom token isaac:robotType = "Default"
@@ -35,99 +35,20 @@ def Xform "ERGOS" (
 
     def Scope "Geometry"
     {
-        def Xform "base" (
-            prepend apiSchemas = ["IsaacLinkAPI"]
-        )
+        def Xform "base"
         {
             def Xform "chassis" (
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/chassis>
-            )
-            {
-                quatd xformOp:orient = (0.7071067691, 0.7071067691, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
-
-            def Xform "neck" (
-                prepend apiSchemas = ["IsaacLinkAPI"]
-            )
-            {
-                quatf xformOp:orient = (1, 0, 0, 0)
-                float3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.0084335, 0, 0.11052)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                def Xform "neck" (
-                    instanceable = true
-                    prepend references = @./instances.usda@</Instances/neck>
-                )
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0, 0)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                }
-
-                def Xform "head" (
-                    prepend apiSchemas = ["IsaacLinkAPI"]
-                )
-                {
-                    quatf xformOp:orient = (0.70710546, 0.7071081, 0, 0)
-                    float3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (-0.00039252, -0.01915, 0.04146)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                    def Xform "head" (
-                        instanceable = true
-                        prepend references = @./instances.usda@</Instances/head>
-                    )
-                    {
-                        quatd xformOp:orient = (1, 0, 0, 0)
-                        double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                    }
-
-                    def Xform "head_1" (
-                        displayName = "head"
-                        instanceable = true
-                        prepend references = @./instances.usda@</Instances/head_1>
-                    )
-                    {
-                        quatd xformOp:orient = (1, 0, 0, 0)
-                        double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                    }
-                }
-
-                def Xform "neck_1" (
-                    displayName = "neck"
-                    instanceable = true
-                    prepend references = @./instances.usda@</Instances/neck_1>
-                )
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0, 0)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                }
-            }
-
-            def Xform "left_shoulder" (
                 prepend apiSchemas = ["IsaacLinkAPI"]
             )
             {
                 quatf xformOp:orient = (0.70710677, 0.70710677, 0, 0)
                 float3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.0088238, -0.08535, 0.09754)
+                double3 xformOp:translate = (0, 0, 0)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                def Xform "left_shoulder" (
+                def Xform "chassis" (
                     instanceable = true
-                    prepend references = @./instances.usda@</Instances/left_shoulder>
+                    prepend references = @./instances.usda@</Instances/chassis>
                 )
                 {
                     quatd xformOp:orient = (1, 0, 0, 0)
@@ -136,282 +57,18 @@ def Xform "ERGOS" (
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                 }
 
-                def Xform "left_shoulder_bracket" (
-                    prepend apiSchemas = ["IsaacLinkAPI"]
-                )
-                {
-                    quatf xformOp:orient = (-0.49999815, -0.5, -0.5, 0.50000185)
-                    float3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, -0.01915, 0.028435)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                    def Xform "left_shoulder_bracket" (
-                        instanceable = true
-                        prepend references = @./instances.usda@</Instances/left_shoulder_bracket>
-                    )
-                    {
-                        quatd xformOp:orient = (1, 0, 0, 0)
-                        double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                    }
-
-                    def Xform "left_bicep" (
-                        prepend apiSchemas = ["IsaacLinkAPI"]
-                    )
-                    {
-                        quatf xformOp:orient = (-0.49999815, 0.5, 0.50000185, -0.5)
-                        float3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (-0.0186, 0, 0.0284)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                        def Xform "left_bicep" (
-                            instanceable = true
-                            prepend references = @./instances.usda@</Instances/left_bicep>
-                        )
-                        {
-                            quatd xformOp:orient = (1, 0, 0, 0)
-                            double3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (0, 0, 0)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                        }
-
-                        def Xform "left_forearm" (
-                            prepend apiSchemas = ["IsaacLinkAPI"]
-                        )
-                        {
-                            quatf xformOp:orient = (1, 0, 0, 0)
-                            float3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (0, -0.08663, -0.000625)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                            def Xform "left_forearm" (
-                                instanceable = true
-                                prepend references = @./instances.usda@</Instances/left_forearm>
-                            )
-                            {
-                                quatd xformOp:orient = (1, 0, 0, 0)
-                                double3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, 0, 0)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                            }
-
-                            def Xform "left_forearm_1" (
-                                displayName = "left_forearm"
-                                instanceable = true
-                                prepend references = @./instances.usda@</Instances/left_forearm_1>
-                            )
-                            {
-                                quatd xformOp:orient = (1, 0, 0, 0)
-                                double3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, 0, 0)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                            }
-                        }
-
-                        def Xform "left_bicep_1" (
-                            displayName = "left_bicep"
-                            instanceable = true
-                            prepend references = @./instances.usda@</Instances/left_bicep_1>
-                        )
-                        {
-                            quatd xformOp:orient = (1, 0, 0, 0)
-                            double3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (0, 0, 0)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                        }
-                    }
-
-                    def Xform "left_shoulder_bracket_1" (
-                        displayName = "left_shoulder_bracket"
-                        instanceable = true
-                        prepend references = @./instances.usda@</Instances/left_shoulder_bracket_1>
-                    )
-                    {
-                        quatd xformOp:orient = (1, 0, 0, 0)
-                        double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                    }
-                }
-
-                def Xform "left_shoulder_1" (
-                    displayName = "left_shoulder"
-                    instanceable = true
-                    prepend references = @./instances.usda@</Instances/left_shoulder_1>
-                )
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0, 0)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                }
-            }
-
-            def Xform "right_shoulder" (
-                prepend apiSchemas = ["IsaacLinkAPI"]
-            )
-            {
-                quatf xformOp:orient = (0.0000025975028, -0.0000025971938, 0.7071094, 0.7071042)
-                float3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.00882, 0.08535, 0.09754)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                def Xform "right_shoulder" (
-                    instanceable = true
-                    prepend references = @./instances.usda@</Instances/right_shoulder>
-                )
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0, 0)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                }
-
-                def Xform "right_shoulder_bracket" (
-                    prepend apiSchemas = ["IsaacLinkAPI"]
-                )
-                {
-                    quatf xformOp:orient = (0.0000025973434, -0.000002597353, 0.7071081, -0.70710546)
-                    float3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, -0.01915, 0.028435)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                    def Xform "right_shoulder_bracket" (
-                        instanceable = true
-                        prepend references = @./instances.usda@</Instances/right_shoulder_bracket>
-                    )
-                    {
-                        quatd xformOp:orient = (1, 0, 0, 0)
-                        double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                    }
-
-                    def Xform "right_bicep" (
-                        prepend apiSchemas = ["IsaacLinkAPI"]
-                    )
-                    {
-                        quatf xformOp:orient = (0.0018686756, -0.0066820113, -0.7070765, 0.707103)
-                        float3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (-0.00022569, -0.018599, 0.0284)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                        def Xform "right_bicep" (
-                            instanceable = true
-                            prepend references = @./instances.usda@</Instances/right_bicep>
-                        )
-                        {
-                            quatd xformOp:orient = (1, 0, 0, 0)
-                            double3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (0, 0, 0)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                        }
-
-                        def Xform "right_forearm" (
-                            prepend apiSchemas = ["IsaacLinkAPI"]
-                        )
-                        {
-                            quatf xformOp:orient = (0.9999942, 0, 0, -0.0034004806)
-                            float3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (0, -0.08663, -0.000575)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                            def Xform "right_forearm" (
-                                instanceable = true
-                                prepend references = @./instances.usda@</Instances/right_forearm>
-                            )
-                            {
-                                quatd xformOp:orient = (1, 0, 0, 0)
-                                double3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, 0, 0)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                            }
-
-                            def Xform "right_forearm_1" (
-                                displayName = "right_forearm"
-                                instanceable = true
-                                prepend references = @./instances.usda@</Instances/right_forearm_1>
-                            )
-                            {
-                                quatd xformOp:orient = (1, 0, 0, 0)
-                                double3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, 0, 0)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                            }
-                        }
-
-                        def Xform "right_bicep_1" (
-                            displayName = "right_bicep"
-                            instanceable = true
-                            prepend references = @./instances.usda@</Instances/right_bicep_1>
-                        )
-                        {
-                            quatd xformOp:orient = (1, 0, 0, 0)
-                            double3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (0, 0, 0)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                        }
-                    }
-
-                    def Xform "right_shoulder_bracket_1" (
-                        displayName = "right_shoulder_bracket"
-                        instanceable = true
-                        prepend references = @./instances.usda@</Instances/right_shoulder_bracket_1>
-                    )
-                    {
-                        quatd xformOp:orient = (1, 0, 0, 0)
-                        double3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, 0, 0)
-                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                    }
-                }
-
-                def Xform "right_shoulder_1" (
-                    displayName = "right_shoulder"
-                    instanceable = true
-                    prepend references = @./instances.usda@</Instances/right_shoulder_1>
-                )
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0, 0)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                }
-            }
-
-            def Xform "left_hip" (
-                prepend apiSchemas = ["IsaacLinkAPI"]
-            )
-            {
-                quatf xformOp:orient = (-0.0000018367949, 1, 0, 0)
-                float3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.0088212, -0.044065, -0.0298)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                def Xform "left_hip" (
-                    instanceable = true
-                    prepend references = @./instances.usda@</Instances/left_hip>
-                )
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0, 0)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                }
-
-                def Xform "left_thigh" (
+                def Xform "neck" (
                     prepend apiSchemas = ["IsaacLinkAPI"]
                 )
                 {
                     quatf xformOp:orient = (-0.70710546, 0.7071081, 0, 0)
                     float3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0.03695, 0.058035)
+                    double3 xformOp:translate = (-0.0084335, 0.11052, 0)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                    def Xform "left_thigh" (
+                    def Xform "neck" (
                         instanceable = true
-                        prepend references = @./instances.usda@</Instances/left_thigh>
+                        prepend references = @./instances.usda@</Instances/neck>
                     )
                     {
                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -420,18 +77,18 @@ def Xform "ERGOS" (
                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
 
-                    def Xform "left_shin" (
+                    def Xform "head" (
                         prepend apiSchemas = ["IsaacLinkAPI"]
                     )
                     {
-                        quatf xformOp:orient = (1, 0, 0, 0)
+                        quatf xformOp:orient = (0.70710546, 0.7071081, 0, 0)
                         float3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, -0.087165, -0.00025)
+                        double3 xformOp:translate = (-0.00039252, -0.01915, 0.04146)
                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                        def Xform "left_shin" (
+                        def Xform "head" (
                             instanceable = true
-                            prepend references = @./instances.usda@</Instances/left_shin>
+                            prepend references = @./instances.usda@</Instances/head>
                         )
                         {
                             quatd xformOp:orient = (1, 0, 0, 0)
@@ -440,76 +97,10 @@ def Xform "ERGOS" (
                             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                         }
 
-                        def Xform "left_ankle" (
-                            prepend apiSchemas = ["IsaacLinkAPI"]
-                        )
-                        {
-                            quatf xformOp:orient = (0.70710546, 0, 0.7071081, 0)
-                            float3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (-0.0458, -0.11782, -0.033954)
-                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                            def Xform "left_ankle" (
-                                instanceable = true
-                                prepend references = @./instances.usda@</Instances/left_ankle>
-                            )
-                            {
-                                quatd xformOp:orient = (1, 0, 0, 0)
-                                double3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, 0, 0)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                            }
-
-                            def Xform "left_foot" (
-                                prepend apiSchemas = ["IsaacLinkAPI"]
-                            )
-                            {
-                                quatf xformOp:orient = (-0.70710546, 0, 0.7071081, 0)
-                                float3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (-0.019205, -0.012112, 0.045935)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                                def Xform "left_foot" (
-                                    instanceable = true
-                                    prepend references = @./instances.usda@</Instances/left_foot>
-                                )
-                                {
-                                    quatd xformOp:orient = (1, 0, 0, 0)
-                                    double3 xformOp:scale = (1, 1, 1)
-                                    double3 xformOp:translate = (0, 0, 0)
-                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                }
-
-                                def Xform "left_foot_1" (
-                                    displayName = "left_foot"
-                                    instanceable = true
-                                    prepend references = @./instances.usda@</Instances/left_foot_1>
-                                )
-                                {
-                                    quatd xformOp:orient = (1, 0, 0, 0)
-                                    double3 xformOp:scale = (1, 1, 1)
-                                    double3 xformOp:translate = (0, 0, 0)
-                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                                }
-                            }
-
-                            def Xform "left_ankle_1" (
-                                displayName = "left_ankle"
-                                instanceable = true
-                                prepend references = @./instances.usda@</Instances/left_ankle_1>
-                            )
-                            {
-                                quatd xformOp:orient = (1, 0, 0, 0)
-                                double3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, 0, 0)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                            }
-                        }
-
-                        def Xform "left_shin_1" (
-                            displayName = "left_shin"
+                        def Xform "head_1" (
+                            displayName = "head"
                             instanceable = true
-                            prepend references = @./instances.usda@</Instances/left_shin_1>
+                            prepend references = @./instances.usda@</Instances/head_1>
                         )
                         {
                             quatd xformOp:orient = (1, 0, 0, 0)
@@ -519,10 +110,10 @@ def Xform "ERGOS" (
                         }
                     }
 
-                    def Xform "left_thigh_1" (
-                        displayName = "left_thigh"
+                    def Xform "neck_1" (
+                        displayName = "neck"
                         instanceable = true
-                        prepend references = @./instances.usda@</Instances/left_thigh_1>
+                        prepend references = @./instances.usda@</Instances/neck_1>
                     )
                     {
                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -532,51 +123,18 @@ def Xform "ERGOS" (
                     }
                 }
 
-                def Xform "left_hip_1" (
-                    displayName = "left_hip"
-                    instanceable = true
-                    prepend references = @./instances.usda@</Instances/left_hip_1>
-                )
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0, 0)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                }
-            }
-
-            def Xform "right_hip" (
-                prepend apiSchemas = ["IsaacLinkAPI"]
-            )
-            {
-                quatf xformOp:orient = (0.0000036732051, 1.983565e-10, 1, 0.0000018367949)
-                float3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-0.0088212, 0.044065, -0.0298)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-
-                def Xform "right_hip" (
-                    instanceable = true
-                    prepend references = @./instances.usda@</Instances/right_hip>
-                )
-                {
-                    quatd xformOp:orient = (1, 0, 0, 0)
-                    double3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, 0, 0)
-                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-                }
-
-                def Xform "right_thigh" (
+                def Xform "left_shoulder" (
                     prepend apiSchemas = ["IsaacLinkAPI"]
                 )
                 {
-                    quatf xformOp:orient = (-0.0000025973434, 0.000002597353, 0.7071081, -0.70710546)
+                    quatf xformOp:orient = (1, 0, 0, 0)
                     float3 xformOp:scale = (1, 1, 1)
-                    double3 xformOp:translate = (0, -0.03145, 0.058035)
+                    double3 xformOp:translate = (-0.0088238, 0.09754, 0.08535)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                    def Xform "right_thigh" (
+                    def Xform "left_shoulder" (
                         instanceable = true
-                        prepend references = @./instances.usda@</Instances/right_thigh>
+                        prepend references = @./instances.usda@</Instances/left_shoulder>
                     )
                     {
                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -585,18 +143,18 @@ def Xform "ERGOS" (
                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                     }
 
-                    def Xform "right_shin" (
+                    def Xform "left_shoulder_bracket" (
                         prepend apiSchemas = ["IsaacLinkAPI"]
                     )
                     {
-                        quatf xformOp:orient = (1, 0, 0, 0)
+                        quatf xformOp:orient = (-0.49999815, -0.5, -0.5, 0.50000185)
                         float3 xformOp:scale = (1, 1, 1)
-                        double3 xformOp:translate = (0, -0.087165, -0.00025)
+                        double3 xformOp:translate = (0, -0.01915, 0.028435)
                         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                        def Xform "right_shin" (
+                        def Xform "left_shoulder_bracket" (
                             instanceable = true
-                            prepend references = @./instances.usda@</Instances/right_shin>
+                            prepend references = @./instances.usda@</Instances/left_shoulder_bracket>
                         )
                         {
                             quatd xformOp:orient = (1, 0, 0, 0)
@@ -605,18 +163,18 @@ def Xform "ERGOS" (
                             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                         }
 
-                        def Xform "right_ankle" (
+                        def Xform "left_bicep" (
                             prepend apiSchemas = ["IsaacLinkAPI"]
                         )
                         {
-                            quatf xformOp:orient = (0.70710546, 0, 0.7071081, 0)
+                            quatf xformOp:orient = (-0.49999815, 0.5, 0.50000185, -0.5)
                             float3 xformOp:scale = (1, 1, 1)
-                            double3 xformOp:translate = (-0.045804, -0.11769, -0.033946)
+                            double3 xformOp:translate = (-0.0186, 0, 0.0284)
                             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                            def Xform "right_ankle" (
+                            def Xform "left_bicep" (
                                 instanceable = true
-                                prepend references = @./instances.usda@</Instances/right_ankle>
+                                prepend references = @./instances.usda@</Instances/left_bicep>
                             )
                             {
                                 quatd xformOp:orient = (1, 0, 0, 0)
@@ -625,18 +183,282 @@ def Xform "ERGOS" (
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                             }
 
-                            def Xform "right_foot" (
+                            def Xform "left_forearm" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                quatf xformOp:orient = (1, 0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, -0.08663, -0.000625)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "left_forearm" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/left_forearm>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "left_forearm_1" (
+                                    displayName = "left_forearm"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/left_forearm_1>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "left_bicep_1" (
+                                displayName = "left_bicep"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/left_bicep_1>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+
+                        def Xform "left_shoulder_bracket_1" (
+                            displayName = "left_shoulder_bracket"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/left_shoulder_bracket_1>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "left_shoulder_1" (
+                        displayName = "left_shoulder"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/left_shoulder_1>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "right_shoulder" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    quatf xformOp:orient = (1.349238e-11, -0.0000036732051, 1, -0.0000036732051)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00882, 0.09754, -0.08535)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "right_shoulder" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/right_shoulder>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "right_shoulder_bracket" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        quatf xformOp:orient = (0.0000025973434, -0.000002597353, 0.7071081, -0.70710546)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, -0.01915, 0.028435)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "right_shoulder_bracket" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/right_shoulder_bracket>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "right_bicep" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            quatf xformOp:orient = (0.0018686756, -0.0066820113, -0.7070765, 0.707103)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.00022569, -0.018599, 0.0284)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "right_bicep" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/right_bicep>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "right_forearm" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                quatf xformOp:orient = (0.9999942, 0, 0, -0.0034004806)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, -0.08663, -0.000575)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "right_forearm" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/right_forearm>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "right_forearm_1" (
+                                    displayName = "right_forearm"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/right_forearm_1>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "right_bicep_1" (
+                                displayName = "right_bicep"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/right_bicep_1>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+
+                        def Xform "right_shoulder_bracket_1" (
+                            displayName = "right_shoulder_bracket"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/right_shoulder_bracket_1>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "right_shoulder_1" (
+                        displayName = "right_shoulder"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/right_shoulder_1>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "left_hip" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    quatf xformOp:orient = (0.70710546, 0.7071081, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.0088212, -0.0298, 0.044065)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "left_hip" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/left_hip>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "left_thigh" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        quatf xformOp:orient = (-0.70710546, 0.7071081, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0.03695, 0.058035)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "left_thigh" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/left_thigh>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "left_shin" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, -0.087165, -0.00025)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "left_shin" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/left_shin>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "left_ankle" (
                                 prepend apiSchemas = ["IsaacLinkAPI"]
                             )
                             {
                                 quatf xformOp:orient = (0.70710546, 0, 0.7071081, 0)
                                 float3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0.019205, -0.012112, 0.045935)
+                                double3 xformOp:translate = (-0.0458, -0.11782, -0.033954)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
 
-                                def Xform "right_foot" (
+                                def Xform "left_ankle" (
                                     instanceable = true
-                                    prepend references = @./instances.usda@</Instances/right_foot>
+                                    prepend references = @./instances.usda@</Instances/left_ankle>
                                 )
                                 {
                                     quatd xformOp:orient = (1, 0, 0, 0)
@@ -645,10 +467,43 @@ def Xform "ERGOS" (
                                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                                 }
 
-                                def Xform "right_foot_1" (
-                                    displayName = "right_foot"
+                                def Xform "left_foot" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    quatf xformOp:orient = (-0.70710546, 0, 0.7071081, 0)
+                                    float3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (-0.019205, -0.012112, 0.045935)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                    def Xform "left_foot" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/left_foot>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "left_foot_1" (
+                                        displayName = "left_foot"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/left_foot_1>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+                                }
+
+                                def Xform "left_ankle_1" (
+                                    displayName = "left_ankle"
                                     instanceable = true
-                                    prepend references = @./instances.usda@</Instances/right_foot_1>
+                                    prepend references = @./instances.usda@</Instances/left_ankle_1>
                                 )
                                 {
                                     quatd xformOp:orient = (1, 0, 0, 0)
@@ -658,10 +513,10 @@ def Xform "ERGOS" (
                                 }
                             }
 
-                            def Xform "right_ankle_1" (
-                                displayName = "right_ankle"
+                            def Xform "left_shin_1" (
+                                displayName = "left_shin"
                                 instanceable = true
-                                prepend references = @./instances.usda@</Instances/right_ankle_1>
+                                prepend references = @./instances.usda@</Instances/left_shin_1>
                             )
                             {
                                 quatd xformOp:orient = (1, 0, 0, 0)
@@ -671,10 +526,10 @@ def Xform "ERGOS" (
                             }
                         }
 
-                        def Xform "right_shin_1" (
-                            displayName = "right_shin"
+                        def Xform "left_thigh_1" (
+                            displayName = "left_thigh"
                             instanceable = true
-                            prepend references = @./instances.usda@</Instances/right_shin_1>
+                            prepend references = @./instances.usda@</Instances/left_thigh_1>
                         )
                         {
                             quatd xformOp:orient = (1, 0, 0, 0)
@@ -684,10 +539,10 @@ def Xform "ERGOS" (
                         }
                     }
 
-                    def Xform "right_thigh_1" (
-                        displayName = "right_thigh"
+                    def Xform "left_hip_1" (
+                        displayName = "left_hip"
                         instanceable = true
-                        prepend references = @./instances.usda@</Instances/right_thigh_1>
+                        prepend references = @./instances.usda@</Instances/left_hip_1>
                     )
                     {
                         quatd xformOp:orient = (1, 0, 0, 0)
@@ -697,10 +552,175 @@ def Xform "ERGOS" (
                     }
                 }
 
-                def Xform "right_hip_1" (
-                    displayName = "right_hip"
+                def Xform "right_hip" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    quatf xformOp:orient = (0.0000025973434, -0.000002597353, 0.7071081, -0.70710546)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.0088212, -0.0298, -0.044065)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "right_hip" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/right_hip>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "right_thigh" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        quatf xformOp:orient = (-0.0000025973434, 0.000002597353, 0.7071081, -0.70710546)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, -0.03145, 0.058035)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "right_thigh" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/right_thigh>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "right_shin" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, -0.087165, -0.00025)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "right_shin" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/right_shin>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "right_ankle" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                quatf xformOp:orient = (0.70710546, 0, 0.7071081, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (-0.045804, -0.11769, -0.033946)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "right_ankle" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/right_ankle>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "right_foot" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                    quatf xformOp:orient = (0.70710546, 0, 0.7071081, 0)
+                                    float3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0.019205, -0.012112, 0.045935)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                    def Xform "right_foot" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/right_foot>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "right_foot_1" (
+                                        displayName = "right_foot"
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/right_foot_1>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (0, 0, 0)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+                                }
+
+                                def Xform "right_ankle_1" (
+                                    displayName = "right_ankle"
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/right_ankle_1>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "right_shin_1" (
+                                displayName = "right_shin"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/right_shin_1>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+
+                        def Xform "right_thigh_1" (
+                            displayName = "right_thigh"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/right_thigh_1>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "right_hip_1" (
+                        displayName = "right_hip"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/right_hip_1>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "chassis_1" (
+                    displayName = "chassis"
                     instanceable = true
-                    prepend references = @./instances.usda@</Instances/right_hip_1>
+                    prepend references = @./instances.usda@</Instances/chassis_1>
                 )
                 {
                     quatd xformOp:orient = (1, 0, 0, 0)
@@ -708,18 +728,6 @@ def Xform "ERGOS" (
                     double3 xformOp:translate = (0, 0, 0)
                     uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
                 }
-            }
-
-            def Xform "chassis_1" (
-                displayName = "chassis"
-                instanceable = true
-                prepend references = @./instances.usda@</Instances/chassis_1>
-            )
-            {
-                quatd xformOp:orient = (0.7071067691, 0.7071067691, 0, 0)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0, 0, 0)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
             }
         }
     }

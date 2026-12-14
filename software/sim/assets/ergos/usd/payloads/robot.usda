@@ -143,80 +143,36 @@ over "ERGOS" (
 
     over "Geometry"
     {
-        over "base" (
-            prepend apiSchemas = ["IsaacLinkAPI"]
-        )
+        over "base"
         {
-            over "neck" (
+            over "chassis" (
                 prepend apiSchemas = ["IsaacLinkAPI"]
             )
             {
-                over "head" (
+                over "neck" (
                     prepend apiSchemas = ["IsaacLinkAPI"]
                 )
                 {
-                }
-            }
-
-            over "left_shoulder" (
-                prepend apiSchemas = ["IsaacLinkAPI"]
-            )
-            {
-                over "left_shoulder_bracket" (
-                    prepend apiSchemas = ["IsaacLinkAPI"]
-                )
-                {
-                    over "left_bicep" (
+                    over "head" (
                         prepend apiSchemas = ["IsaacLinkAPI"]
                     )
                     {
-                        over "left_forearm" (
-                            prepend apiSchemas = ["IsaacLinkAPI"]
-                        )
-                        {
-                        }
                     }
                 }
-            }
 
-            over "right_shoulder" (
-                prepend apiSchemas = ["IsaacLinkAPI"]
-            )
-            {
-                over "right_shoulder_bracket" (
+                over "left_shoulder" (
                     prepend apiSchemas = ["IsaacLinkAPI"]
                 )
                 {
-                    over "right_bicep" (
+                    over "left_shoulder_bracket" (
                         prepend apiSchemas = ["IsaacLinkAPI"]
                     )
                     {
-                        over "right_forearm" (
+                        over "left_bicep" (
                             prepend apiSchemas = ["IsaacLinkAPI"]
                         )
                         {
-                        }
-                    }
-                }
-            }
-
-            over "left_hip" (
-                prepend apiSchemas = ["IsaacLinkAPI"]
-            )
-            {
-                over "left_thigh" (
-                    prepend apiSchemas = ["IsaacLinkAPI"]
-                )
-                {
-                    over "left_shin" (
-                        prepend apiSchemas = ["IsaacLinkAPI"]
-                    )
-                    {
-                        over "left_ankle" (
-                            prepend apiSchemas = ["IsaacLinkAPI"]
-                        )
-                        {
-                            over "left_foot" (
+                            over "left_forearm" (
                                 prepend apiSchemas = ["IsaacLinkAPI"]
                             )
                             {
@@ -224,28 +180,75 @@ over "ERGOS" (
                         }
                     }
                 }
-            }
 
-            over "right_hip" (
-                prepend apiSchemas = ["IsaacLinkAPI"]
-            )
-            {
-                over "right_thigh" (
+                over "right_shoulder" (
                     prepend apiSchemas = ["IsaacLinkAPI"]
                 )
                 {
-                    over "right_shin" (
+                    over "right_shoulder_bracket" (
                         prepend apiSchemas = ["IsaacLinkAPI"]
                     )
                     {
-                        over "right_ankle" (
+                        over "right_bicep" (
                             prepend apiSchemas = ["IsaacLinkAPI"]
                         )
                         {
-                            over "right_foot" (
+                            over "right_forearm" (
                                 prepend apiSchemas = ["IsaacLinkAPI"]
                             )
                             {
+                            }
+                        }
+                    }
+                }
+
+                over "left_hip" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "left_thigh" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "left_shin" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "left_ankle" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "left_foot" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "right_hip" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "right_thigh" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "right_shin" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "right_ankle" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                                over "right_foot" (
+                                    prepend apiSchemas = ["IsaacLinkAPI"]
+                                )
+                                {
+                                }
                             }
                         }
                     }

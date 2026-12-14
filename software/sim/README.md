@@ -14,5 +14,3 @@ assets/ergos/
 scenes/          # stages (flat_v0.usda, …)
 sensors/         # reserved for IMU / FSR / camera configs
 ```
-
-Launchers and pins live in [`../docker/`](../docker/).
