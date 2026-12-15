@@ -4,9 +4,21 @@
      For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
 <robot
   name="ERGOS">
+  <!-- Isaac Z-up root. Empty `base` is the PhysX articulation root after
+       merge_fixed_joints. SolidWorks meshes are Y-up; the old rpy=π/2 fixed
+       joint was intended to tip chassis into Z-up, but after the URDF→USD
+       merge the PhysX *actor frame* stayed sideways in Isaac Lab (identity
+       root_quat lay the robot on its side). Lab only looked upright with an
+       extra world +90° about X (XYZW: 0.707,0,0,0.707), which then fought
+       mass/collisions (float/jitter).
+
+       Option B: bake that extra +90° X into this fixed joint so
+       π/2 (SW) + π/2 (Isaac) = π about X. After reconvert, use
+       init_state.rot = (0, 0, 0, 1) in Lab 3 XYZW — no world tip.
+       If upside-down after reconvert, try rpy="-1.57079632679 0 0" instead. -->
   <link name="base"/>
   <joint name="base_to_chassis" type="fixed">
-    <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+    <origin xyz="0 0 0" rpy="3.14159265359 0 0"/>
     <parent link="base"/>
     <child link="chassis"/>
   </joint>
