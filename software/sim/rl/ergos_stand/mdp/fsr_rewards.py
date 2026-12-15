@@ -1,12 +1,16 @@
-import torch
+#!/usr/bin/env python3
+# Copyright (c) 2026, ERGOS contributors.
+# SPDX-License-Identifier: MIT
+
 from __future__ import annotations
+import torch
 from isaaclab.envs import ManagerBasedRLEnv
 
 
 def _fsr_in_contact(env: ManagerBasedRLEnv, threshold: float) -> torch.Tensor:
     """Returns (N, 4) bool — assumes sensor order matches 4 FSR prims."""
     sensor = env.scene.sensors["foot_fsrs"]
-    f = sensor.data.net_forces_w 
+    f = sensor.data.net_normal_forces_w
     mag = torch.linalg.norm(f, dim=-1)
     return mag > threshold
 

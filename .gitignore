@@ -9,4 +9,6 @@ Electrical/PCB_Project/Project Outputs for ROBOT_PCB_PROJECT.zip
 ~$*.SLDASM
 ~$*.SLDPRT
 
-# Removing these files from remote but keeping locally to remove clutter in final docs.
+# --- Python Caches ---
+**/__pycache__/
+*.py[cod]

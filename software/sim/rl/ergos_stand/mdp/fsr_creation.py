@@ -6,7 +6,7 @@
 
 from __future__ import annotations
 
-from pxr import Gf, UsdGeom, UsdPhysics
+from pxr import Gf, UsdGeom, UsdPhysics, PhysxSchema
 from .utils import find_link
 
 FSR_LOCAL = {
@@ -34,6 +34,7 @@ def _add_cylinder(stage, parent_path, name: str, translate: tuple[float, float, 
     cyl.CreateAxisAttr("Z")
     UsdGeom.XformCommonAPI(cyl).SetTranslate(Gf.Vec3d(*translate))
     UsdPhysics.CollisionAPI.Apply(cyl.GetPrim())
+    PhysxSchema.PhysxContactReportAPI.Apply(cyl.GetPrim())
     return path
 
 def add_fsrs(stage, robot_root: str):

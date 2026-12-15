@@ -31,7 +31,7 @@ def _filter_pair(stage, path_a, path_b):
         if other not in targets:
             rel.AddTarget(other)
 
-def apply_contact_filters(env, env_ids=None):
+def apply_contact_filters(env, env_ids):
     
     stage = env.scene.stage
     for i in range(env.scene.num_envs):

@@ -2,7 +2,7 @@
 <robot name="ERGOS">
   <link name="base" />
   <joint name="base_to_chassis" type="fixed">
-    <origin xyz="0 0 0" rpy="1.57079632679 0 0" />
+    <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
     <parent link="base" />
     <child link="chassis" />
   </joint>

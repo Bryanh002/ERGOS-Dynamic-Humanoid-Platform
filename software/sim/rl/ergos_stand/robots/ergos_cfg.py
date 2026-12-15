@@ -11,9 +11,9 @@ import isaaclab.sim as sim_utils
 from isaaclab.sim.spawners.from_files import spawn_from_usd
 from isaaclab.actuators import IdealPDActuatorCfg
 from isaaclab.assets import ArticulationCfg
-from pxr import Usd
+from pxr import Usd, Gf, UsdGeom
 
-from .mdp.fsr_creation import add_fsrs
+from ..mdp.fsr_creation import add_fsrs
 
 ERGOS_SIM = Path("/workspace/isaaclab/data_storage/ergos_sim")
 USD = ERGOS_SIM / "assets/ergos/usd/ergos.usda"
@@ -23,11 +23,22 @@ RL_STIFFNESS = 40.0
 RL_DAMPING = 4.0
 RL_ARMATURE = 0.05
 
+def _ensure_chassis_upright(stage, robot_root: str):
+    # robot_root like /World/envs/env_0/ERGOS
+    chassis = stage.GetPrimAtPath(f"{robot_root}/Geometry/base/chassis")
+    if not chassis.IsValid():
+        print(f"[WARN] no chassis under {robot_root}")
+        return
+    xf = UsdGeom.XformCommonAPI(chassis)
+    xf.SetRotate(Gf.Vec3f(90.0, 0.0, 0.0))
+
 #Custom spawner with hook
 def spawn_ergos_with_sensors(prim_path: str, cfg: sim_utils.UsdFileCfg, *args, **kwargs) -> Usd.Prim:
 
     prim = spawn_from_usd(prim_path, cfg, *args, **kwargs)
     stage = prim.GetStage()
+    root = str(prim_path)
+    _ensure_chassis_upright(stage, root)
     add_fsrs(stage, str(prim_path))
 
     return prim
@@ -79,12 +90,13 @@ def ergos_articulation_cfg(enable_self_collisions: bool = True) -> ArticulationC
         spawn=sim_utils.UsdFileCfg(
             func=spawn_ergos_with_sensors,
             usd_path=str(USD),
+            activate_contact_sensors=True,
             articulation_props=sim_utils.ArticulationRootPropertiesCfg(
                 enabled_self_collisions=enable_self_collisions,
             ),
         ),
         init_state=ArticulationCfg.InitialStateCfg(
-            pos=(0.0, 0.0, 0.5),
+            pos=(0.0, 0.0, 0.4),
             joint_pos={".*": 0.0},
             joint_vel={".*": 0.0},
         ),

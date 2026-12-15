@@ -4,11 +4,15 @@
 
 
 import isaaclab.sim as sim_utils
-import isaaclab.envs.mdp as mdp, JointPositionActionCfg
+from isaaclab.envs import ManagerBasedRLEnvCfg
+from isaaclab.sim import SimulationCfg
+import isaaclab.envs.mdp as mdp
+from isaaclab.envs.mdp import JointPositionActionCfg
 from isaaclab.assets import AssetBaseCfg
 from isaaclab.scene import InteractiveSceneCfg
 from isaaclab.utils import configclass
-from isaaclab.utils.noise import AdditiveUniformNoiseCfg as Unoise
+from isaaclab.sensors import ContactSensorCfg
+from isaaclab.utils.noise import UniformNoiseCfg as Unoise
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.managers import ObservationGroupCfg as ObsGroup
 from isaaclab.managers import ObservationTermCfg as ObsTerm
@@ -19,6 +23,7 @@ from isaaclab.managers import TerminationTermCfg as DoneTerm
 from .robots.ergos_cfg import ergos_articulation_cfg
 from .mdp.contact_filters import apply_contact_filters
 from .mdp.fsr_rewards import reward_all_fsr_contact, penalize_missing_fsr_contact
+from .mdp.fsr_obs import fsr_forces
 
 @configclass
 class ErgosStandSceneCfg(InteractiveSceneCfg):
@@ -38,6 +43,13 @@ class ErgosStandSceneCfg(InteractiveSceneCfg):
     )
 
     robot = ergos_articulation_cfg()
+
+    foot_fsrs = ContactSensorCfg(
+        prim_path="{ENV_REGEX_NS}/ERGOS/Geometry/base/.*_foot",
+        history_length=3,
+        track_air_time=True,
+        force_threshold=1.0,
+    )
 
 
 @configclass
@@ -85,6 +97,11 @@ class ErgosStandObsCfg:
             noise=Unoise(n_min=-0.02, n_max=0.02),
         )
 
+        fsr_forces = ObsTerm(
+            func=fsr_forces,
+            params={"sensor_cfg": SceneEntityCfg("foot_fsrs")},
+        )
+
         def __post_init__(self):
             self.enable_corruption = True
             self.concatenate_terms = True
@@ -97,7 +114,7 @@ class ErgosStandEventCfg:
     """Randomization / disturbances over the episode."""
 
     apply_contact_filters = EventTerm(
-        func=mdp.apply_contact_filters, 
+        func=apply_contact_filters, 
         mode="startup"
     )
 
@@ -137,11 +154,11 @@ class ErgosStandEventCfg:
     push_robot = EventTerm(
         func=mdp.push_by_setting_velocity,
         mode="interval",
-        interval_range_s=(5.0, 10.0),
+        interval_range_s=(3.0, 7.0),
         params={
             "velocity_range": {
-                "x": (-0.8, 0.8),
-                "y": (-0.8, 0.8),
+                "x": (-0.7, 0.7),
+                "y": (-0.7, 0.7),
             },
             "asset_cfg": SceneEntityCfg("robot"),
         },
@@ -159,11 +176,13 @@ class ErgosStandRewardsCfg:
         weight=-1.0,
     )
 
+    """
     lin_vel_xy_l2 = RewTerm(
         func=mdp.lin_vel_xy_l2,
         weight=-0.5,
         params={"asset_cfg": SceneEntityCfg("robot")},
     )
+    """
 
     ang_vel_xy_l2 = RewTerm(
         func=mdp.ang_vel_xy_l2,
@@ -180,13 +199,13 @@ class ErgosStandRewardsCfg:
     )
 
     no_fsr_contact = RewTerm(
-        func=mdp.penalize_missing_fsr_contact,
+        func=penalize_missing_fsr_contact,
         weight=-1.0,
         params={"threshold": 1.0},
     )
 
     all_fsr_contact = RewTerm(
-        func=mdp.reward_all_fsr_contact,
+        func=reward_all_fsr_contact,
         weight=0.25,
         params={"threshold": 1.0},
     )
@@ -214,3 +233,19 @@ class ErgosStandTerminationsCfg:
             "asset_cfg": SceneEntityCfg("robot"),
         },
     )
+
+@configclass
+class ErgosStandEnvCfg(ManagerBasedRLEnvCfg):
+    scene = ErgosStandSceneCfg(num_envs=4096, env_spacing=4.0)
+    observations = ErgosStandObsCfg()
+    actions = ErgosStandActionsCfg()
+    events = ErgosStandEventCfg()
+    rewards = ErgosStandRewardsCfg()
+    terminations = ErgosStandTerminationsCfg()
+
+    def __post_init__(self):
+        self.decimation = 4
+        self.episode_length_s = 20.0
+        self.sim.dt = 0.005
+        self.sim.render_interval = self.decimation
+        self.viewer.eye = (2.5, 2.5, 1.5)
