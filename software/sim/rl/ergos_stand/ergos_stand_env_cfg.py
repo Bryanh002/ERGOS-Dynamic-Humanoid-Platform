@@ -1,8 +1,216 @@
-# TODO sections we'll flesh out one by one:
-# 1) SceneCfg (ground, light, robot)
-# 2) Actions (JointPositionAction)
-# 3) Observations (q, qd, last_action, ang_vel, projected_gravity)
-# 4) Events (reset + random push)
-# 5) Rewards (alive, upright, post-push)
-# 6) Terminations (fall / timeout)
-# 7) ErgosStandEnvCfg(ManagerBasedRLEnvCfg)
+#!/usr/bin/env python3
+# Copyright (c) 2026, ERGOS contributors.
+# SPDX-License-Identifier: MIT
+
+
+import isaaclab.sim as sim_utils
+import isaaclab.envs.mdp as mdp, JointPositionActionCfg
+from isaaclab.assets import AssetBaseCfg
+from isaaclab.scene import InteractiveSceneCfg
+from isaaclab.utils import configclass
+from isaaclab.utils.noise import AdditiveUniformNoiseCfg as Unoise
+from isaaclab.managers import SceneEntityCfg
+from isaaclab.managers import ObservationGroupCfg as ObsGroup
+from isaaclab.managers import ObservationTermCfg as ObsTerm
+from isaaclab.managers import EventTermCfg as EventTerm
+from isaaclab.managers import RewardTermCfg as RewTerm
+from isaaclab.managers import TerminationTermCfg as DoneTerm
+
+from .robots.ergos_cfg import ergos_articulation_cfg
+from .mdp.contact_filters import apply_contact_filters
+from .mdp.fsr_rewards import reward_all_fsr_contact, penalize_missing_fsr_contact
+
+@configclass
+class ErgosStandSceneCfg(InteractiveSceneCfg):
+    """Simulation scene configuration"""
+
+    ground = AssetBaseCfg(
+        prim_path="/World/ground",
+        spawn=sim_utils.GroundPlaneCfg(),
+    )
+
+    light = AssetBaseCfg(
+        prim_path="/World/light",
+        spawn=sim_utils.DomeLightCfg(
+            intensity=3000.0,
+            color=(0.75, 0.75, 0.75),
+        ),
+    )
+
+    robot = ergos_articulation_cfg()
+
+
+@configclass
+class ErgosStandActionsCfg:
+    """Policy Outputs"""
+
+    joint_pos = JointPositionActionCfg(
+        asset_name="robot",
+        joint_names=[".*"],
+        scale=0.25,
+        use_default_offset=True,
+    )
+
+
+@configclass
+class ErgosStandObsCfg:
+    """Policy Observations"""
+
+    @configclass
+    class PolicyCfg(ObsGroup):
+        """What the actor/critic sees each step."""
+
+        joint_pos = ObsTerm(
+            func=mdp.joint_pos_rel,
+            noise=Unoise(n_min=-0.01, n_max=0.01),
+        )
+
+        # joint velocities
+        joint_vel = ObsTerm(
+            func=mdp.joint_vel_rel,
+            noise=Unoise(n_min=-0.1, n_max=0.1),
+        )
+
+        # previous action (helps learn smooth control)
+        actions = ObsTerm(func=mdp.last_action)
+
+        # "virtual IMU" from root state
+        base_ang_vel = ObsTerm(
+            func=mdp.base_ang_vel,
+            noise=Unoise(n_min=-0.05, n_max=0.05),
+        )
+
+        projected_gravity = ObsTerm(
+            func=mdp.projected_gravity,
+            noise=Unoise(n_min=-0.02, n_max=0.02),
+        )
+
+        def __post_init__(self):
+            self.enable_corruption = True
+            self.concatenate_terms = True
+
+    policy: PolicyCfg = PolicyCfg()
+
+
+@configclass
+class ErgosStandEventCfg:
+    """Randomization / disturbances over the episode."""
+
+    apply_contact_filters = EventTerm(
+        func=mdp.apply_contact_filters, 
+        mode="startup"
+    )
+
+    # --- on reset (every new episode) ---
+    reset_base = EventTerm(
+        func=mdp.reset_root_state_uniform,
+        mode="reset",
+        params={
+            "pose_range": {
+                "x": (-0.05, 0.05),
+                "y": (-0.05, 0.05),
+                "yaw": (-0.2, 0.2),
+            },
+            "velocity_range": {
+                "x": (0.0, 0.0),
+                "y": (0.0, 0.0),
+                "z": (0.0, 0.0),
+                "roll": (0.0, 0.0),
+                "pitch": (0.0, 0.0),
+                "yaw": (0.0, 0.0),
+            },
+            "asset_cfg": SceneEntityCfg("robot"),
+        },
+    )
+
+    reset_robot_joints = EventTerm(
+        func=mdp.reset_joints_by_scale,
+        mode="reset",
+        params={
+            "position_range": (0.9, 1.1),
+            "velocity_range": (0.0, 0.0),
+            "asset_cfg": SceneEntityCfg("robot"),
+        },
+    )
+
+    # --- during episode: push the base ---
+    push_robot = EventTerm(
+        func=mdp.push_by_setting_velocity,
+        mode="interval",
+        interval_range_s=(5.0, 10.0),
+        params={
+            "velocity_range": {
+                "x": (-0.8, 0.8),
+                "y": (-0.8, 0.8),
+            },
+            "asset_cfg": SceneEntityCfg("robot"),
+        },
+    )
+
+
+@configclass
+class ErgosStandRewardsCfg:
+    """Dense shaping for stand / recover-from-push."""
+
+    is_alive = RewTerm(func=mdp.is_alive, weight=1.0)
+
+    flat_orientation_l2 = RewTerm(
+        func=mdp.flat_orientation_l2,
+        weight=-1.0,
+    )
+
+    lin_vel_xy_l2 = RewTerm(
+        func=mdp.lin_vel_xy_l2,
+        weight=-0.5,
+        params={"asset_cfg": SceneEntityCfg("robot")},
+    )
+
+    ang_vel_xy_l2 = RewTerm(
+        func=mdp.ang_vel_xy_l2,
+        weight=-0.05,
+        params={"asset_cfg": SceneEntityCfg("robot")},
+    )
+
+    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.01)
+
+    joint_deviation_l1 = RewTerm(
+        func=mdp.joint_deviation_l1,
+        weight=-0.05,
+        params={"asset_cfg": SceneEntityCfg("robot")},
+    )
+
+    no_fsr_contact = RewTerm(
+        func=mdp.penalize_missing_fsr_contact,
+        weight=-1.0,
+        params={"threshold": 1.0},
+    )
+
+    all_fsr_contact = RewTerm(
+        func=mdp.reward_all_fsr_contact,
+        weight=0.25,
+        params={"threshold": 1.0},
+    )
+
+    is_terminated = RewTerm(func=mdp.is_terminated, weight=-100.0)
+
+@configclass
+class ErgosStandTerminationsCfg:
+    "When to end the episode"
+
+    time_out = DoneTerm(func=mdp.time_out, time_out=True)
+
+    bad_orientation = DoneTerm(
+        func=mdp.bad_orientation,
+        params={
+            "limit_angle": 0.7,
+            "asset_cfg": SceneEntityCfg("robot"),
+        },
+    )
+
+    root_height = DoneTerm(
+        func=mdp.root_height_below_minimum,
+        params={
+            "minimum_height": 0.15,
+            "asset_cfg": SceneEntityCfg("robot"),
+        },
+    )
