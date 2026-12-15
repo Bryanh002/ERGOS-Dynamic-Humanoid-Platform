@@ -21,7 +21,7 @@ FSR_LOCAL = {
 }
 
 RADIUS = 0.006   # Ø12 mm
-HEIGHT = 0.005   # thin disc
+HEIGHT = 0.001   # thin disc
 
 def _add_cylinder(stage, parent_path, name: str, translate: tuple[float, float, float]):
     path = f"{parent_path}/{name}"
@@ -31,7 +31,7 @@ def _add_cylinder(stage, parent_path, name: str, translate: tuple[float, float, 
     cyl = UsdGeom.Cylinder.Define(stage, path)
     cyl.CreateRadiusAttr(RADIUS)
     cyl.CreateHeightAttr(HEIGHT)
-    cyl.CreateAxisAttr("Z")
+    cyl.CreateAxisAttr("Y")
     UsdGeom.XformCommonAPI(cyl).SetTranslate(Gf.Vec3d(*translate))
     UsdPhysics.CollisionAPI.Apply(cyl.GetPrim())
     PhysxSchema.PhysxContactReportAPI.Apply(cyl.GetPrim())

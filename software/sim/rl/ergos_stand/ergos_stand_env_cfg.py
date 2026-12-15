@@ -157,8 +157,8 @@ class ErgosStandEventCfg:
         interval_range_s=(3.0, 7.0),
         params={
             "velocity_range": {
-                "x": (-0.7, 0.7),
-                "y": (-0.7, 0.7),
+                "x": (-0.65, 0.65),
+                "y": (-0.65, 0.65),
             },
             "asset_cfg": SceneEntityCfg("robot"),
         },
@@ -190,7 +190,18 @@ class ErgosStandRewardsCfg:
         params={"asset_cfg": SceneEntityCfg("robot")},
     )
 
-    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.01)
+    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.02)
+
+    joint_deviation_hip_yaw = RewTerm(
+        func=mdp.joint_deviation_l1,
+        weight=-0.15,
+        params={
+            "asset_cfg": SceneEntityCfg(
+                "robot",
+                joint_names=["joint_.*_hip_yaw"],
+            )
+        },
+    )
 
     joint_deviation_l1 = RewTerm(
         func=mdp.joint_deviation_l1,
@@ -200,17 +211,16 @@ class ErgosStandRewardsCfg:
 
     no_fsr_contact = RewTerm(
         func=penalize_missing_fsr_contact,
-        weight=-1.0,
+        weight=-0.5,
         params={"threshold": 1.0},
     )
-
     all_fsr_contact = RewTerm(
         func=reward_all_fsr_contact,
-        weight=0.25,
+        weight=0.5,
         params={"threshold": 1.0},
     )
 
-    is_terminated = RewTerm(func=mdp.is_terminated, weight=-100.0)
+    is_terminated = RewTerm(func=mdp.is_terminated, weight=-50.0)
 
 @configclass
 class ErgosStandTerminationsCfg:
@@ -221,7 +231,7 @@ class ErgosStandTerminationsCfg:
     bad_orientation = DoneTerm(
         func=mdp.bad_orientation,
         params={
-            "limit_angle": 0.7,
+            "limit_angle": 1.1,
             "asset_cfg": SceneEntityCfg("robot"),
         },
     )
@@ -229,7 +239,7 @@ class ErgosStandTerminationsCfg:
     root_height = DoneTerm(
         func=mdp.root_height_below_minimum,
         params={
-            "minimum_height": 0.15,
+            "minimum_height": 0.08,
             "asset_cfg": SceneEntityCfg("robot"),
         },
     )

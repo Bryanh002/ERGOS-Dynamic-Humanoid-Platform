@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026, ERGOS contributors.
 # SPDX-License-Identifier: MIT
-"""Smoke-test ErgosStand env in the GUI (zero / tiny random actions).
-
-  uv run isaaclab -p /workspace/isaaclab/data_storage/ergos_sim/scripts/play_ergos_stand.py --num_envs 4
-"""
+"""Play ErgosStand-v0 with a trained RSL-RL checkpoint (or zeros if none)."""
 
 from __future__ import annotations
 
@@ -12,56 +9,60 @@ import argparse
 
 from isaaclab.app import AppLauncher
 
-parser = argparse.ArgumentParser(description="Play / smoke ErgosStand-v0")
+parser = argparse.ArgumentParser(description="Play ErgosStand-v0.")
 parser.add_argument("--num_envs", type=int, default=4)
-parser.add_argument("--enable_self_collisions", type=bool, default=True)
+parser.add_argument("--checkpoint", type=str, default=None,
+                    help="Path to model_*.pt (omit = zero actions)")
+parser.add_argument("--realtime", action="store_true", default=False)
 AppLauncher.add_app_launcher_args(parser)
-args_cli = parser.parse_args()
+args_cli, _ = parser.parse_known_args()
 
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
-import torch  # noqa: E402
-from isaaclab.envs import ManagerBasedRLEnv  # noqa: E402
+import gymnasium as gym
+import torch
+from rsl_rl.runners import OnPolicyRunner
 
-# ensures gym.register runs (optional if using ManagerBasedRLEnv directly)
-import ergos_stand  # noqa: E402, F401  # adjust sys.path / package name to how you mount rl/
+from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper
 
-from ergos_stand.ergos_stand_env_cfg import ErgosStandEnvCfg  # noqa: E402
+import ergos_stand  # noqa: F401
+from ergos_stand.ergos_stand_env_cfg import ErgosStandEnvCfg
+from ergos_stand.agents.rsl_rl_ppo_cfg import ErgosStandPPORunnerCfg
 
 
 def main():
     env_cfg = ErgosStandEnvCfg()
     env_cfg.scene.num_envs = args_cli.num_envs
-    env_cfg.sim.device = args_cli.device
+    # optional: fewer pushes while watching
+    # env_cfg.events.push_robot.interval_range_s = (4.0, 8.0)
 
-    env = ManagerBasedRLEnv(cfg=env_cfg)
+    agent_cfg = ErgosStandPPORunnerCfg()
 
-    count = 0
+    env = gym.make("ErgosStand-v0", cfg=env_cfg)
+    env = RslRlVecEnvWrapper(env, clip_actions=agent_cfg.clip_actions)
+
+    policy = None
+    if args_cli.checkpoint is not None:
+        runner = OnPolicyRunner(
+            env, agent_cfg.to_dict(), log_dir=None, device=agent_cfg.device
+        )
+        print(f"[INFO] Loading: {args_cli.checkpoint}")
+        runner.load(args_cli.checkpoint)
+        policy = runner.get_inference_policy(device=agent_cfg.device)
+        print("[INFO] Inference policy ready", flush=True)
+
+    obs = env.get_observations()
+    print(f"[INFO] Entering loop, obs type={type(obs)}", flush=True)
+
     while simulation_app.is_running():
         with torch.inference_mode():
-            if count % 500 == 0:
-                env.reset()
-                r = env.scene["robot"]
-                print("-" * 60)
-                print("[INFO] reset")
-                print("RL quat", r.data.root_quat_w[0])
-                print("RL pos ", r.data.root_pos_w[0])
-
-            # hold default pose (zeros → default offset in JointPositionAction)
-            actions = torch.zeros(env.action_space.shape, device=env.device)
-            # optional jitter: actions = 0.1 * torch.randn_like(actions)
-
-            obs, rew, terminated, truncated, info = env.step(actions)
-
-            if count % 50 == 0:
-                sensor = env.scene.sensors["foot_fsrs"]
-                f = sensor.data.net_normal_forces_w[0]  # env 0
-                print(f"[step {count}] rew0={rew[0].item():.3f}  FSR forces:\n{f}")
-
-            count += 1
-
-    env.close()
+            actions = policy(obs)
+            # debug once
+            # print(actions.shape, float(actions.abs().mean()), flush=True)
+            obs, _, dones, _ = env.step(actions)
+            if hasattr(policy, "reset"):
+                policy.reset(dones)
 
 
 if __name__ == "__main__":

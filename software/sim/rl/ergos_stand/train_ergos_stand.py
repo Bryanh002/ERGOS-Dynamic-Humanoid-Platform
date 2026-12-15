@@ -17,10 +17,10 @@ parser.add_argument("--num_envs", type=int, default=4096)
 parser.add_argument("--max_iterations", type=int, default=None)
 parser.add_argument("--seed", type=int, default=42)
 parser.add_argument("--video", action="store_true", default=False)
+parser.add_argument("--checkpoint", type=str, default=None)
 AppLauncher.add_app_launcher_args(parser)
 args_cli, hydra_args = parser.parse_known_args()
 
-# headless train by default unless you pass --enable_cameras / gui flags yourself
 app_launcher = AppLauncher(args_cli)
 simulation_app = app_launcher.app
 
@@ -66,6 +66,10 @@ def main():
         log_dir=log_dir,
         device=agent_cfg.device,
     )
+
+    if args_cli.checkpoint is not None:
+        print(f"[INFO] Loading checkpoint: {args_cli.checkpoint}")
+        runner.load(args_cli.checkpoint)
 
     dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)
     dump_yaml(os.path.join(log_dir, "params", "agent.yaml"), agent_cfg)
