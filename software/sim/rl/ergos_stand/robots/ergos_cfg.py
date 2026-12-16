@@ -97,7 +97,17 @@ def ergos_articulation_cfg(enable_self_collisions: bool = True) -> ArticulationC
         ),
         init_state=ArticulationCfg.InitialStateCfg(
             pos=(0.0, 0.0, 0.4),
-            joint_pos={".*": 0.0},
+            joint_pos={
+                "joint_.*_thigh_pitch": 0.35,
+                "joint_.*_shin_pitch": -0.70,
+                "joint_.*_ankle_pitch": 0.35,
+                "joint_.*_hip_yaw": 0.0,
+                "joint_.*_ankle_roll": 0.0,
+                "joint_neck_.*": 0.0,
+                "joint_.*_shoulder_.*": 0.0,
+                "joint_.*_bicep_.*": 0.0,
+                "joint_.*_forearm_.*": 0.0,
+            },
             joint_vel={".*": 0.0},
         ),
         actuators=actuators,

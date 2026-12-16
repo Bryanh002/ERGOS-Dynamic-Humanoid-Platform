@@ -34,8 +34,6 @@ from ergos_stand.agents.rsl_rl_ppo_cfg import ErgosStandPPORunnerCfg
 def main():
     env_cfg = ErgosStandEnvCfg()
     env_cfg.scene.num_envs = args_cli.num_envs
-    # optional: fewer pushes while watching
-    # env_cfg.events.push_robot.interval_range_s = (4.0, 8.0)
 
     agent_cfg = ErgosStandPPORunnerCfg()
 
@@ -57,13 +55,13 @@ def main():
 
     while simulation_app.is_running():
         with torch.inference_mode():
-            actions = policy(obs)
-            # debug once
-            # print(actions.shape, float(actions.abs().mean()), flush=True)
+            if policy is None:
+                actions = torch.zeros(env.num_envs, env.num_actions, device=env.unwrapped.device)
+            else:
+                actions = policy(obs)
             obs, _, dones, _ = env.step(actions)
-            if hasattr(policy, "reset"):
+            if policy is not None and hasattr(policy, "reset"):
                 policy.reset(dones)
-
 
 if __name__ == "__main__":
     main()

@@ -20,10 +20,13 @@ from isaaclab.managers import EventTermCfg as EventTerm
 from isaaclab.managers import RewardTermCfg as RewTerm
 from isaaclab.managers import TerminationTermCfg as DoneTerm
 
+
 from .robots.ergos_cfg import ergos_articulation_cfg
 from .mdp.contact_filters import apply_contact_filters
 from .mdp.fsr_rewards import reward_all_fsr_contact, penalize_missing_fsr_contact
 from .mdp.fsr_obs import fsr_forces
+from .mdp.idle_rewards import upright_joint_vel_l2, pitch_symmetry_l1
+
 
 @configclass
 class ErgosStandSceneCfg(InteractiveSceneCfg):
@@ -83,18 +86,33 @@ class ErgosStandObsCfg:
             noise=Unoise(n_min=-0.1, n_max=0.1),
         )
 
-        # previous action (helps learn smooth control)
-        actions = ObsTerm(func=mdp.last_action)
+        base_lin_vel = ObsTerm(
+            func=mdp.base_lin_vel,
+            noise=Unoise(n_min=-0.05, n_max=0.05),
+            history_length=4,
+            flatten_history_dim=True,
+        )
 
-        # "virtual IMU" from root state
+        # previous four actions
+        actions = ObsTerm(
+            func=mdp.last_action,
+            history_length=4,
+            flatten_history_dim=True,
+        )
+
+        # virtual IMU
         base_ang_vel = ObsTerm(
             func=mdp.base_ang_vel,
             noise=Unoise(n_min=-0.05, n_max=0.05),
+            history_length=4,
+            flatten_history_dim=True,
         )
 
         projected_gravity = ObsTerm(
             func=mdp.projected_gravity,
             noise=Unoise(n_min=-0.02, n_max=0.02),
+            history_length=4,
+            flatten_history_dim=True,
         )
 
         fsr_forces = ObsTerm(
@@ -150,15 +168,14 @@ class ErgosStandEventCfg:
         },
     )
 
-    # --- during episode: push the base ---
     push_robot = EventTerm(
         func=mdp.push_by_setting_velocity,
         mode="interval",
-        interval_range_s=(3.0, 7.0),
+        interval_range_s=(3, 7),
         params={
             "velocity_range": {
-                "x": (-0.65, 0.65),
-                "y": (-0.65, 0.65),
+                "x": (-0.825, 0.825),
+                "y": (-0.585, 0.585),
             },
             "asset_cfg": SceneEntityCfg("robot"),
         },
@@ -173,7 +190,7 @@ class ErgosStandRewardsCfg:
 
     flat_orientation_l2 = RewTerm(
         func=mdp.flat_orientation_l2,
-        weight=-1.0,
+        weight=-4.0,
     )
 
     """
@@ -190,23 +207,48 @@ class ErgosStandRewardsCfg:
         params={"asset_cfg": SceneEntityCfg("robot")},
     )
 
-    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.02)
+    action_rate_l2 = RewTerm(func=mdp.action_rate_l2, weight=-0.01)
 
-    joint_deviation_hip_yaw = RewTerm(
+    joint_deviation_ankle_roll = RewTerm(
         func=mdp.joint_deviation_l1,
-        weight=-0.15,
+        weight=-0.05,
         params={
             "asset_cfg": SceneEntityCfg(
                 "robot",
-                joint_names=["joint_.*_hip_yaw"],
+                joint_names=["joint_.*_ankle_roll"],
             )
         },
     )
 
-    joint_deviation_l1 = RewTerm(
+    joint_deviation_legs = RewTerm(
+        func=mdp.joint_deviation_l1,
+        weight=-0.2,
+        params={
+            "asset_cfg": SceneEntityCfg(
+                "robot",
+                joint_names=[
+                    "joint_.*_hip_yaw",
+                    "joint_.*_thigh_pitch",
+                    "joint_.*_shin_pitch",
+                    "joint_.*_ankle_pitch"],
+            )
+        },
+    )
+
+    joint_deviation_arms = RewTerm(
         func=mdp.joint_deviation_l1,
         weight=-0.05,
-        params={"asset_cfg": SceneEntityCfg("robot")},
+        params={
+            "asset_cfg": SceneEntityCfg(
+                "robot",
+                joint_names=[
+                    "joint_neck_.*",
+                    "joint_.*_shoulder_.*",
+                    "joint_.*_bicep_.*",
+                    "joint_.*_forearm_.*",
+                ],
+            )
+        },
     )
 
     no_fsr_contact = RewTerm(
@@ -220,7 +262,20 @@ class ErgosStandRewardsCfg:
         params={"threshold": 1.0},
     )
 
-    is_terminated = RewTerm(func=mdp.is_terminated, weight=-50.0)
+    upright_joint_vel = RewTerm(
+        func=upright_joint_vel_l2,
+        weight=-0.005,
+        params={"asset_cfg": SceneEntityCfg("robot")},
+    )
+
+    pitch_symmetry = RewTerm(
+        func=pitch_symmetry_l1,
+        weight=-0.10,
+        params={"asset_cfg": SceneEntityCfg("robot")},
+    )
+
+    is_terminated = RewTerm(func=mdp.is_terminated, weight=-100.0)
+
 
 @configclass
 class ErgosStandTerminationsCfg:
@@ -243,6 +298,7 @@ class ErgosStandTerminationsCfg:
             "asset_cfg": SceneEntityCfg("robot"),
         },
     )
+
 
 @configclass
 class ErgosStandEnvCfg(ManagerBasedRLEnvCfg):
